@@ -17,6 +17,7 @@ Aplicación web POS (Point of Sale) para calcular propinas y gestionar órdenes 
 - **Notas del pedido** para indicaciones especiales
 - **Dividir cuenta** entre 2-20 personas
 - **Resumen detallado**: artículos, descuento, propina, total
+- **Moneda**: importes formateados en EUR (es-ES)
 - **Desktop**: Sidebar de resumen a la derecha (sticky)
 - **Mobile**: Bottom sheet colapsable que se abre al agregar items
 - Iconografía con Material Symbols
@@ -44,7 +45,7 @@ Aplicación web POS (Point of Sale) para calcular propinas y gestionar órdenes 
 
 ```bash
 # Clonar el repositorio
-git clone <url-del-repositorio>
+git clone https://github.com/AlexMunozDevWeb/calculadora-propinas-taildwin.git
 
 # Entrar al directorio
 cd calculadora-propinas-taildwin
@@ -61,6 +62,14 @@ npm run dev
 ```
 
 La app estará disponible en `http://localhost:5173`
+
+## Variables de entorno
+
+Solo necesarias para regenerar el diseño con Google Stitch (opcional):
+
+| Variable | Descripción |
+|---|---|
+| `STITCH_API_KEY` | API key de Stitch MCP. Copia `.env.template` a `.env` |
 
 ## Otros comandos
 
@@ -82,8 +91,11 @@ calculadora-propinas-taildwin/
 ├── index.html                    # Entry HTML con Google Fonts
 ├── package.json                  # Dependencias y scripts
 ├── tailwind.config.js            # Configuración de Tailwind
+├── postcss.config.js             # Plugins de PostCSS (Tailwind + Autoprefixer)
 ├── vite.config.ts                # Configuración de Vite
 ├── tsconfig.json                 # Configuración de TypeScript
+├── .eslintrc.cjs                 # Configuración de ESLint
+├── .env.template                 # Plantilla de variables de entorno
 ├── opencode.json                 # Configuración MCP Stitch
 ├── docs/
 │   ├── DOCUMENTACION-TECNICA.md  # Documentación técnica completa
