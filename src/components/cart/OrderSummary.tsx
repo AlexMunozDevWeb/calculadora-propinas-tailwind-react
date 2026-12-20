@@ -48,7 +48,7 @@ export default function OrderSummary({ order, tip, discount, subtotal, discountA
 
       <button
         className="w-full bg-primary hover:bg-primary/80 text-on-primary py-2 mb-2 rounded-xl font-headline-md text-headline-sm shadow-lg shadow-emerald-900/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
-        disabled={total === 0}
+        disabled={order.length === 0}
         onClick={onPlaceOrder}
       >
         <span className="material-symbols-outlined">check_circle</span>

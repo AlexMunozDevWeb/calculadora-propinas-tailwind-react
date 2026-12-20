@@ -1,5 +1,6 @@
 import { useState, useCallback, useMemo } from "react"
 import type { MenuItem, OrderItem, Discount, Table } from "../types"
+import { roundMoney } from "../helpers"
 
 export default function useOrder() {
   const [order, setOrder] = useState<OrderItem[]>([])
@@ -38,14 +39,15 @@ export default function useOrder() {
     [order]
   )
 
+  // El descuento nunca puede ser negativo ni superar el subtotal (el total no baja de 0)
   const discountAmount = useMemo(() => {
     if (!discount) return 0
-    if (discount.type === 'percentage') return subtotal * discount.value
-    return discount.value
+    const raw = discount.type === 'percentage' ? subtotal * discount.value : discount.value
+    return roundMoney(Math.min(Math.max(raw, 0), subtotal))
   }, [subtotal, discount])
 
-  const tipAmount = useMemo(() => (subtotal - discountAmount) * tip, [subtotal, discountAmount, tip])
-  const total = useMemo(() => subtotal - discountAmount + tipAmount, [subtotal, discountAmount, tipAmount])
+  const tipAmount = useMemo(() => roundMoney((subtotal - discountAmount) * tip), [subtotal, discountAmount, tip])
+  const total = useMemo(() => roundMoney(subtotal - discountAmount + tipAmount), [subtotal, discountAmount, tipAmount])
 
   const totalItems = useMemo(() => order.reduce((sum, item) => sum + item.quantity, 0), [order])
 

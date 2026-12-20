@@ -12,7 +12,14 @@ type SplitBillModalProps = {
 export default function SplitBillModal({ isOpen, onClose, total }: SplitBillModalProps) {
   const [people, setPeople] = useState(2)
 
-  const perPerson = useMemo(() => total / people, [total, people])
+  // Se reparte en céntimos enteros: lo que sobra de la división lo paga la última persona,
+  // así la suma de las partes coincide exactamente con el total (100 € / 3 = 33,33 + 33,33 + 33,34)
+  const { perPerson, lastPerson } = useMemo(() => {
+    const cents = Math.round(total * 100)
+    const base = Math.floor(cents / people)
+    const remainder = cents - base * people
+    return { perPerson: base / 100, lastPerson: (base + remainder) / 100 }
+  }, [total, people])
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Dividir Cuenta">
@@ -44,6 +51,11 @@ export default function SplitBillModal({ isOpen, onClose, total }: SplitBillModa
           <div className="border-t border-white/5 pt-3">
             <p className="font-label-sm text-label-sm text-text-secondary mb-1">Cada persona paga</p>
             <p className="font-headline-lg-mobile text-headline-md-mobile text-primary">{formatCurrency(perPerson)}</p>
+            {lastPerson !== perPerson && (
+              <p className="font-label-sm text-label-sm text-text-secondary mt-1">
+                La última persona paga {formatCurrency(lastPerson)}
+              </p>
+            )}
           </div>
         </div>
 

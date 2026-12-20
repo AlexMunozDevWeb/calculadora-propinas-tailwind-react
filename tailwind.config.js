@@ -99,7 +99,9 @@ export default {
         "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
         "display-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800" }],
         "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
-        "label-sm": ["12px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }]
+        "label-sm": ["12px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }],
+        "headline-md-mobile": ["22px", { "lineHeight": "1.3", "fontWeight": "700" }],
+        "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }]
       }
     },
   },

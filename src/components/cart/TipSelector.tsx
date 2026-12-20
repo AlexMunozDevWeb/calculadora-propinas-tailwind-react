@@ -1,5 +1,5 @@
 import { Dispatch, SetStateAction, useState } from "react"
-import { formatPercent } from "../../helpers"
+import { formatPercent, parseDecimal, sanitizeDecimalInput } from "../../helpers"
 
 const tipOptions = [
   { id: 'tip-10', value: 0.10, label: '10%' },
@@ -44,15 +44,19 @@ export default function TipSelector({ tip, setTip }: TipSelectorProps) {
 
       <div className="mt-2 flex gap-2">
         <input
-          type="number"
-          min="0"
-          max="100"
+          type="text"
+          inputMode="decimal"
           value={isCustom ? customValue : ''}
           onChange={e => {
-            setCustomValue(e.target.value)
+            const text = sanitizeDecimalInput(e.target.value)
+            setCustomValue(text)
             setIsCustom(true)
-            const num = parseFloat(e.target.value)
-            if (!isNaN(num) && num >= 0) setTip(num / 100)
+            if (text === '') {
+              setTip(0)
+              return
+            }
+            const num = parseDecimal(text)
+            if (!isNaN(num)) setTip(Math.min(num, 100) / 100)
           }}
           onFocus={() => setIsCustom(true)}
           placeholder="Otra %"
