@@ -1,13 +1,14 @@
 import { formatCurrency, formatPercent } from "../../helpers"
 import { useOrderContext } from "../../context/OrderContext"
 import Icon from "../ui/Icon"
+import { VAT_RATE } from "../../config"
 
 type OrderSummaryProps = {
   onPlaceOrder: () => void
 }
 
 export default function OrderSummary({ onPlaceOrder }: OrderSummaryProps) {
-  const { order, tip, discount, totalItems, subtotal, discountAmount, tipAmount, total } = useOrderContext()
+  const { order, tip, discount, totalItems, subtotal, discountAmount, tipAmount, total, vatIncluded } = useOrderContext()
 
   return (
     <>
@@ -36,6 +37,9 @@ export default function OrderSummary({ onPlaceOrder }: OrderSummaryProps) {
             <span className="font-label-sm text-label-sm text-text-secondary">Total a Pagar</span>
             <span className="font-headline-lg-mobile text-headline-md-mobile text-primary">{formatCurrency(total)}</span>
           </div>
+          <p className="text-right font-label-sm text-label-sm text-text-secondary">
+            IVA incluido ({formatPercent(VAT_RATE)}): {formatCurrency(vatIncluded)}
+          </p>
         </div>
       </div>
 

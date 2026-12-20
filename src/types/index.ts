@@ -24,3 +24,29 @@ export type Table = {
   id: number
   name: string
 }
+
+/** Lo que se está pidiendo en una mesa */
+export type TableOrder = {
+  order: OrderItem[]
+  tip: number
+  discount: Discount | null
+  orderNotes: string
+}
+
+export type OrderTotals = {
+  totalItems: number
+  subtotal: number
+  discountAmount: number
+  tipAmount: number
+  total: number
+  /** IVA incluido en (subtotal − descuento). Informativo: no se suma al total. */
+  vatIncluded: number
+}
+
+/** Pedido ya guardado: es el ticket que queda en el historial */
+export type PlacedOrder = TableOrder & {
+  id: string
+  table: Table
+  totals: OrderTotals
+  placedAt: string
+}

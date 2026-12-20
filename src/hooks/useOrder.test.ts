@@ -1,7 +1,11 @@
-import { describe, it, expect } from 'vitest'
+import { beforeEach, describe, it, expect } from 'vitest'
 import { act, renderHook } from '@testing-library/react'
 import useOrder from './useOrder'
 import type { MenuItem } from '../types'
+import { STORAGE_KEY } from '../config'
+
+// El hook guarda en localStorage: cada test empieza sin datos guardados
+beforeEach(() => localStorage.clear())
 
 const pizza: MenuItem = { id: 1, name: 'Pizza', price: 30, categoryId: 1 }
 const steak: MenuItem = { id: 2, name: 'Rib Eye', price: 70, categoryId: 2 }
@@ -154,12 +158,13 @@ describe('useOrder: propina y total', () => {
 
 describe('useOrder: placeOrder', () => {
   it('vacía el pedido, la propina, el descuento y las notas, pero conserva la mesa', () => {
-    const { result } = setupWith100()
+    const { result } = renderHook(() => useOrder())
+    act(() => result.current.setTable({ id: 7, name: 'Terraza 1' }))
     act(() => {
+      result.current.addItem(pizza)
       result.current.setTip(0.2)
       result.current.setDiscount({ type: 'fixed', value: 10 })
       result.current.setOrderNotes('Sin cebolla')
-      result.current.setTable({ id: 7, name: 'Terraza 1' })
     })
     act(() => result.current.placeOrder())
 
@@ -169,5 +174,59 @@ describe('useOrder: placeOrder', () => {
     expect(result.current.orderNotes).toBe('')
     expect(result.current.total).toBe(0)
     expect(result.current.table.name).toBe('Terraza 1')
+  })
+
+  it('guarda el ticket en el historial con id, fecha, mesa e importes', () => {
+    const { result } = setupWith100()
+    act(() => result.current.setTip(0.1))
+    act(() => result.current.placeOrder())
+
+    expect(result.current.history).toHaveLength(1)
+    const [ticket] = result.current.history
+    expect(ticket.id).toBeTruthy()
+    expect(new Date(ticket.placedAt).toString()).not.toBe('Invalid Date')
+    expect(ticket.table.name).toBe('Mesa 4')
+    expect(ticket.order.map(i => i.name)).toEqual(['Pizza', 'Rib Eye'])
+    expect(ticket.totals.total).toBe(110)
+  })
+})
+
+describe('useOrder: pedido por mesa', () => {
+  it('al cambiar de mesa se ve el pedido de esa mesa y al volver sigue el anterior', () => {
+    const { result } = setupWith100()
+    act(() => result.current.setTable({ id: 2, name: 'Mesa 2' }))
+    expect(result.current.order).toEqual([])
+    expect(result.current.itemCountsByTable).toEqual({ 4: 2 })
+
+    act(() => result.current.addItem(steak))
+    expect(result.current.itemCountsByTable).toEqual({ 4: 2, 2: 1 })
+
+    act(() => result.current.setTable({ id: 4, name: 'Mesa 4' }))
+    expect(result.current.subtotal).toBe(100)
+  })
+})
+
+describe('useOrder: persistencia en localStorage', () => {
+  it('al recargar se recuperan pedidos abiertos, mesa seleccionada e historial', () => {
+    const first = setupWith100()
+    act(() => first.result.current.placeOrder())
+    act(() => first.result.current.setTable({ id: 7, name: 'Terraza 1' }))
+    act(() => first.result.current.addItem(pizza))
+    first.unmount()
+
+    const { result } = renderHook(() => useOrder())
+    expect(result.current.table.name).toBe('Terraza 1')
+    expect(result.current.order.map(i => i.name)).toEqual(['Pizza'])
+    expect(result.current.history).toHaveLength(1)
+  })
+
+  it('si lo guardado está corrupto o no encaja, empieza de cero sin romperse', () => {
+    for (const raw of ['{no es json', JSON.stringify({ tableId: 999, orders: {}, history: [] }), JSON.stringify([1, 2])]) {
+      localStorage.setItem(STORAGE_KEY, raw)
+      const { result, unmount } = renderHook(() => useOrder())
+      expect(result.current.table.name).toBe('Mesa 4')
+      expect(result.current.order).toEqual([])
+      unmount()
+    }
   })
 })

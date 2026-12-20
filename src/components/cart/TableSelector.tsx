@@ -6,9 +6,11 @@ import Icon from "../ui/Icon"
 type TableSelectorProps = {
   selected: Table
   onSelect: (table: Table) => void
+  /** Unidades pedidas por mesa: las mesas con pedido abierto muestran el número */
+  itemCounts?: Partial<Record<Table['id'], number>>
 }
 
-export default function TableSelector({ selected, onSelect }: TableSelectorProps) {
+export default function TableSelector({ selected, onSelect, itemCounts = {} }: TableSelectorProps) {
   const [isOpen, setIsOpen] = useState(false)
   const listId = useId()
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -92,7 +94,13 @@ export default function TableSelector({ selected, onSelect }: TableSelectorProps
                     }`}
                   >
                     <Icon name="table_restaurant" className="text-base" />
-                    {table.name}
+                    <span className="flex-1">{table.name}</span>
+                    {itemCounts[table.id] ? (
+                      <span className="ml-3 min-w-[1.5rem] rounded-full bg-primary/20 text-primary px-1.5 text-center font-label-sm text-label-sm">
+                        {itemCounts[table.id]}
+                        <span className="sr-only"> artículos en pedido</span>
+                      </span>
+                    ) : null}
                   </button>
                 </li>
               )

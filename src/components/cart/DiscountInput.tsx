@@ -2,6 +2,7 @@ import { useId, useState } from "react"
 import type { Discount } from "../../types"
 import { parseDecimal, sanitizeDecimalInput } from "../../helpers"
 import Icon from "../ui/Icon"
+import { CURRENCY } from "../../config"
 
 type DiscountInputProps = {
   discount: Discount | null
@@ -10,7 +11,7 @@ type DiscountInputProps = {
 
 const typeOptions: { type: Discount['type']; symbol: string; label: string }[] = [
   { type: 'percentage', symbol: '%', label: 'Porcentaje' },
-  { type: 'fixed', symbol: '€', label: 'Importe fijo' },
+  { type: 'fixed', symbol: CURRENCY.symbol, label: 'Importe fijo' },
 ]
 
 export default function DiscountInput({ discount, onApply }: DiscountInputProps) {

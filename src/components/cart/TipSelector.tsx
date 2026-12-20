@@ -2,10 +2,10 @@ import { useId, useState } from "react"
 import { formatPercent, parseDecimal, sanitizeDecimalInput } from "../../helpers"
 
 const tipOptions = [
+  { id: 'tip-0', value: 0, label: 'Sin propina' },
   { id: 'tip-10', value: 0.10, label: '10%' },
   { id: 'tip-15', value: 0.15, label: '15%' },
   { id: 'tip-20', value: 0.20, label: '20%' },
-  { id: 'tip-50', value: 0.50, label: '50%' },
 ]
 
 type TipSelectorProps = {
@@ -27,7 +27,7 @@ export default function TipSelector({ tip, setTip }: TipSelectorProps) {
   return (
     <fieldset className="mb-stack-md">
       <legend className="font-label-sm text-label-sm text-text-secondary mb-2 uppercase tracking-wider">Propina</legend>
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-4 gap-2">
         {tipOptions.map(opt => {
           const isSelected = opt.value === tip && !isCustom
           return (
@@ -36,7 +36,7 @@ export default function TipSelector({ tip, setTip }: TipSelectorProps) {
               type="button"
               onClick={() => selectOption(opt.value)}
               aria-pressed={isSelected}
-              className={`py-2 rounded-lg font-label-md transition-all cursor-pointer ${
+              className={`py-2 px-1 rounded-lg font-label-md text-label-sm leading-tight transition-all cursor-pointer ${
                 isSelected
                   ? 'bg-primary-container text-on-primary-container scale-105 shadow-md'
                   : 'border border-slate-700 text-text-primary hover:border-primary/50'

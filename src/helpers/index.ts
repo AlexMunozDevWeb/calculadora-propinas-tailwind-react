@@ -1,8 +1,15 @@
+import { CURRENCY, LOCALE } from "../config"
+
+const currencyFormatter = new Intl.NumberFormat(LOCALE, { style: 'currency', currency: CURRENCY.code })
+const dateTimeFormatter = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'short', timeStyle: 'short' })
+
 export function formatCurrency(amount: number) {
-  return new Intl.NumberFormat('es-ES', {
-    style: 'currency',
-    currency: 'EUR',
-  }).format(amount)
+  return currencyFormatter.format(amount)
+}
+
+/** Fecha y hora corta, p. ej. "20/12/26, 14:05" */
+export function formatDateTime(isoDate: string) {
+  return dateTimeFormatter.format(new Date(isoDate))
 }
 
 export function formatPercent(value: number) {
