@@ -1,5 +1,18 @@
 import { describe, it, expect } from 'vitest'
-import { formatPercent, parseDecimal, roundMoney, sanitizeDecimalInput } from '.'
+import { formatPercent, normalizeText, parseDecimal, roundMoney, sanitizeDecimalInput } from '.'
+
+describe('normalizeText', () => {
+  it('ignora acentos, mayúsculas y espacios alrededor', () => {
+    expect(normalizeText('Café')).toBe('cafe')
+    expect(normalizeText('  TIRAMISÚ ')).toBe('tiramisu')
+    expect(normalizeText('Leña')).toBe('lena')
+  })
+
+  it('permite buscar sin acentos', () => {
+    expect(normalizeText('Café Capuchino').includes(normalizeText('cafe'))).toBe(true)
+    expect(normalizeText('Limón').includes(normalizeText('LIMON'))).toBe(true)
+  })
+})
 
 describe('roundMoney', () => {
   it('redondea a 2 decimales', () => {

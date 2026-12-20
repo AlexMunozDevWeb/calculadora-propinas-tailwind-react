@@ -1,20 +1,12 @@
-import { useMemo } from "react"
 import { formatCurrency, formatPercent } from "../../helpers"
-import type { OrderItem, Discount } from "../../types"
+import { useOrderContext } from "../../context/OrderContext"
 
 type OrderSummaryProps = {
-  order: OrderItem[]
-  tip: number
-  discount: Discount | null
-  subtotal: number
-  discountAmount: number
-  tipAmount: number
-  total: number
   onPlaceOrder: () => void
 }
 
-export default function OrderSummary({ order, tip, discount, subtotal, discountAmount, tipAmount, total, onPlaceOrder }: OrderSummaryProps) {
-  const totalItems = useMemo(() => order.reduce((sum, i) => sum + i.quantity, 0), [order])
+export default function OrderSummary({ onPlaceOrder }: OrderSummaryProps) {
+  const { order, tip, discount, totalItems, subtotal, discountAmount, tipAmount, total } = useOrderContext()
 
   return (
     <>

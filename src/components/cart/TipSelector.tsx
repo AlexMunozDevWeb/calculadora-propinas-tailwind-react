@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction, useState } from "react"
+import { useState } from "react"
 import { formatPercent, parseDecimal, sanitizeDecimalInput } from "../../helpers"
 
 const tipOptions = [
@@ -10,7 +10,7 @@ const tipOptions = [
 
 type TipSelectorProps = {
   tip: number
-  setTip: Dispatch<SetStateAction<number>>
+  setTip: (tip: number) => void
 }
 
 export default function TipSelector({ tip, setTip }: TipSelectorProps) {

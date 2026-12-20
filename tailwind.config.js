@@ -77,7 +77,8 @@ export default {
         "container-max": "1280px",
         "margin-mobile": "20px",
         "stack-lg": "32px",
-        "safe": "env(safe-area-inset-bottom)"
+        "safe": "env(safe-area-inset-bottom)",
+        "header": "4.5rem"
       },
       fontFamily: {
         "headline-lg-mobile": ["Plus Jakarta Sans"],
