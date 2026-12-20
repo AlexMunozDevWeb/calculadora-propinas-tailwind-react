@@ -3,40 +3,90 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    color-scheme: dark;
+  }
+
   body {
-    @apply bg-background text-on-background;
+    @apply bg-canvas font-sans text-ink antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Foco visible y coherente en toda la app (solo con teclado, no al hacer clic) */
+  :focus-visible {
+    outline: 2px solid theme('colors.brand.DEFAULT');
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: theme('colors.brand.soft');
+  }
+
+  /* Los campos de texto marcan el foco con su propio borde */
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: none;
   }
 }
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+@layer components {
+  /* Iconos Material Symbols: trazo fino por defecto; .icon-filled para la versión rellena */
+  .material-symbols-outlined {
+    font-variation-settings:
+      'FILL' 0,
+      'wght' 400;
+    line-height: 1;
+    user-select: none;
+  }
+  .icon-filled {
+    font-variation-settings:
+      'FILL' 1,
+      'wght' 400;
+  }
+
+  /* Etiqueta de sección: pequeña, en mayúsculas y espaciada */
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-subtle;
+  }
+
+  /* Campo de formulario base */
+  .field {
+    @apply w-full rounded-xl border border-line bg-surface-sunken px-3 py-2.5 text-sm text-ink transition-colors placeholder:text-ink-subtle hover:border-line-strong focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20;
+  }
 }
 
-/* Custom scrollbar matching the project's green theme */
-.custom-scrollbar::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  /* Barra de scroll discreta, del color de los bordes */
+  .thin-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.line.strong') transparent;
+  }
+  .thin-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+  .thin-scrollbar::-webkit-scrollbar-thumb {
+    background: theme('colors.line.strong');
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
 }
 
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background-color: theme('colors.primary');
-  border-radius: 9999px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background-color: theme('colors.secondary');
-}
-
-/* Firefox support */
-.custom-scrollbar {
-  scrollbar-width: thin;
-  scrollbar-color: theme('colors.primary') transparent;
+/* Respeta la preferencia del sistema de reducir el movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

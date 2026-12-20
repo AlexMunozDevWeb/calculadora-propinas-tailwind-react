@@ -1,14 +1,20 @@
 import Icon from '../ui/Icon'
 
 type CartEmptyProps = {
-  message?: string
+  tableName: string
 }
 
-export default function CartEmpty({ message = 'Agrega artículos del menú' }: CartEmptyProps) {
+/** Estado vacío: explica qué hacer a continuación, no solo que no hay nada. */
+export default function CartEmpty({ tableName }: CartEmptyProps) {
   return (
-    <div className="flex flex-col items-center justify-center py-8 gap-2">
-      <Icon name="shopping_cart" className="text-4xl text-text-secondary/30" />
-      <p className="text-center text-text-secondary text-label-md">{message}</p>
+    <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
+      <span className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-surface-raised text-ink-subtle">
+        <Icon name="room_service" className="text-[32px]" />
+      </span>
+      <p className="text-base font-semibold text-ink">Pedido vacío</p>
+      <p className="mt-1 max-w-[16rem] text-sm text-ink-muted">
+        Toca un plato del menú para añadirlo al pedido de {tableName}.
+      </p>
     </div>
   )
 }

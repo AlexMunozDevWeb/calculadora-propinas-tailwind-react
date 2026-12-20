@@ -5,13 +5,29 @@ type ModalProps = {
   isOpen: boolean
   onClose: () => void
   title: string
+  /** Texto pequeño bajo el título (p. ej. la mesa) */
+  subtitle?: string
   children: ReactNode
+  /** Pie fijo (acciones): queda visible aunque el contenido haga scroll */
+  footer?: ReactNode
+  /** Sin relleno en el cuerpo, para contenidos que gestionan su propio layout */
+  flush?: boolean
 }
 
 const FOCUSABLE =
-  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])'
 
-export default function Modal({ isOpen, onClose, title, children }: ModalProps) {
+/** ¿Es este el diálogo de más arriba? Con diálogos apilados, solo el superior responde al teclado. */
+function isTopmost(dialog: HTMLElement | null) {
+  const open = document.querySelectorAll('[role="dialog"][aria-modal="true"]')
+  return open[open.length - 1] === dialog
+}
+
+/**
+ * Diálogo modal. En móvil se presenta como hoja inferior (más fácil de alcanzar con el pulgar);
+ * desde 640 px, centrado. Atrapa el foco, Esc lo cierra y al cerrar el foco vuelve a donde estaba.
+ */
+export default function Modal({ isOpen, onClose, title, subtitle, children, footer, flush }: ModalProps) {
   const titleId = useId()
   const dialogRef = useRef<HTMLDivElement>(null)
 
@@ -34,6 +50,7 @@ export default function Modal({ isOpen, onClose, title, children }: ModalProps) 
     document.body.style.overflow = 'hidden'
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (!isTopmost(dialog)) return
       if (e.key === 'Escape') {
         e.preventDefault()
         onCloseRef.current()
@@ -74,29 +91,52 @@ export default function Modal({ isOpen, onClose, title, children }: ModalProps) 
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
+    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6">
+      <div
+        className="absolute inset-0 bg-black/60 backdrop-blur-[2px] animate-fade-in"
+        onClick={onClose}
+        aria-hidden="true"
+      />
       <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative bg-surface-container-high rounded-2xl shadow-2xl w-full max-w-md border border-white/5 overflow-hidden"
+        className="relative flex max-h-[92dvh] w-full flex-col rounded-t-3xl bg-surface-overlay shadow-overlay animate-sheet-in sm:max-h-[85vh] sm:max-w-md sm:rounded-2xl sm:animate-pop-in"
       >
-        <div className="flex items-center justify-between p-4 border-b border-white/5">
-          <h2 id={titleId} className="font-title-lg text-title-lg text-text-primary">
-            {title}
-          </h2>
+        {/* Asa visual de la hoja (solo móvil) */}
+        <div className="flex justify-center pt-2 sm:hidden" aria-hidden="true">
+          <div className="h-1 w-10 rounded-full bg-line-strong" />
+        </div>
+
+        <header className="flex items-start justify-between gap-4 px-5 pb-3 pt-3 sm:pt-5">
+          <div className="min-w-0">
+            <h2 id={titleId} className="text-lg font-bold tracking-tight text-ink">
+              {title}
+            </h2>
+            {subtitle && <p className="mt-0.5 text-sm text-ink-muted">{subtitle}</p>}
+          </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Cerrar"
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-hover/50 transition-colors cursor-pointer"
+            className="-mr-2 -mt-1 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-surface-hover hover:text-ink"
           >
-            <Icon name="close" className="text-lg" />
+            <Icon name="close" className="text-[20px]" />
           </button>
+        </header>
+
+        <div
+          className={`min-h-0 flex-1 ${flush ? 'flex flex-col overflow-hidden' : 'overflow-y-auto px-5 pb-5 thin-scrollbar'}`}
+        >
+          {children}
         </div>
-        <div className="p-4">{children}</div>
+
+        {footer && (
+          <footer className="border-t border-line px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            {footer}
+          </footer>
+        )}
       </div>
     </div>
   )

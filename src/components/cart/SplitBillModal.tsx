@@ -26,62 +26,61 @@ export default function SplitBillModal({ isOpen, onClose, total }: SplitBillModa
   }, [total, people])
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Dividir Cuenta">
-      <div className="space-y-4">
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title="Dividir cuenta"
+      subtitle={`Total: ${formatCurrency(total)}`}
+      footer={
+        <Button variant="primary" fullWidth onClick={onClose}>
+          Hecho
+        </Button>
+      }
+    >
+      <div className="space-y-5">
         <div>
-          <p
-            id="split-people-label"
-            className="font-label-sm text-label-sm text-text-secondary mb-2 uppercase tracking-wider"
-          >
+          <p id="split-people-label" className="eyebrow mb-3 text-center">
             Entre cuántas personas
           </p>
-          <div className="flex items-center gap-3 justify-center" role="group" aria-labelledby="split-people-label">
+          <div className="flex items-center justify-center gap-5" role="group" aria-labelledby="split-people-label">
             <Button
               variant="secondary"
-              size="sm"
+              size="lg"
+              className="w-[3.25rem] rounded-full px-0"
               aria-label="Quitar una persona"
               disabled={people <= MIN_PEOPLE}
               onClick={() => setPeople(p => Math.max(MIN_PEOPLE, p - 1))}
             >
-              <Icon name="remove" className="text-base" />
+              <Icon name="remove" className="text-[22px]" />
             </Button>
-            <span
-              className="font-headline-lg text-headline-lg text-primary min-w-[40px] text-center"
-              aria-live="polite"
-            >
+            <span className="min-w-[3ch] text-center text-5xl font-extrabold tabular-nums text-ink" aria-live="polite">
               <span className="sr-only">Personas: </span>
               {people}
             </span>
             <Button
               variant="secondary"
-              size="sm"
+              size="lg"
+              className="w-[3.25rem] rounded-full px-0"
               aria-label="Añadir una persona"
               disabled={people >= MAX_PEOPLE}
               onClick={() => setPeople(p => Math.min(MAX_PEOPLE, p + 1))}
             >
-              <Icon name="add" className="text-base" />
+              <Icon name="add" className="text-[22px]" />
             </Button>
           </div>
         </div>
 
-        <div className="bg-surface-card rounded-xl p-4 text-center border border-white/5" aria-live="polite">
-          <p className="font-label-sm text-label-sm text-text-secondary mb-1">Total original</p>
-          <p className="font-body-md text-body-md text-text-primary mb-3">{formatCurrency(total)}</p>
-          <div className="border-t border-white/5 pt-3">
-            <p className="font-label-sm text-label-sm text-text-secondary mb-1">Cada persona paga</p>
-            <p className="font-headline-lg-mobile text-headline-md-mobile text-primary">{formatCurrency(perPerson)}</p>
-            {lastPerson !== perPerson && (
-              <p className="font-label-sm text-label-sm text-text-secondary mt-1">
-                La última persona paga {formatCurrency(lastPerson)}
-              </p>
-            )}
-          </div>
+        <div className="rounded-2xl bg-brand-soft p-5 text-center" aria-live="polite">
+          <p className="text-sm font-medium text-ink-muted">Cada persona paga</p>
+          <p className="mt-1 text-4xl font-extrabold tracking-tight tabular-nums text-brand">
+            {formatCurrency(perPerson)}
+          </p>
+          {lastPerson !== perPerson && (
+            <p className="mt-2 text-xs text-ink-muted">
+              La última persona paga {formatCurrency(lastPerson)} para cuadrar los céntimos
+            </p>
+          )}
         </div>
-
-        <Button variant="primary" fullWidth onClick={onClose}>
-          <Icon name="check" className="text-base" />
-          Entendido
-        </Button>
       </div>
     </Modal>
   )

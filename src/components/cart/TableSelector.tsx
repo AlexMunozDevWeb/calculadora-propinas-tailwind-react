@@ -10,6 +10,10 @@ type TableSelectorProps = {
   itemCounts?: Partial<Record<Table['id'], number>>
 }
 
+/**
+ * Selector de mesa en forma de plano: cuadrícula de mesas con su estado (libre / con pedido).
+ * Teclado: flechas para moverse, Inicio/Fin, Esc cierra y devuelve el foco.
+ */
 export default function TableSelector({ selected, onSelect, itemCounts = {} }: TableSelectorProps) {
   const [isOpen, setIsOpen] = useState(false)
   const listId = useId()
@@ -31,7 +35,6 @@ export default function TableSelector({ selected, onSelect, itemCounts = {} }: T
     close()
   }
 
-  // Esc cierra; flechas, Inicio y Fin recorren las mesas
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (!isOpen) return
     if (e.key === 'Escape') {
@@ -43,7 +46,9 @@ export default function TableSelector({ selected, onSelect, itemCounts = {} }: T
     const index = options.indexOf(document.activeElement as HTMLButtonElement)
     const moves: Record<string, number> = {
       ArrowDown: (index + 1) % options.length,
+      ArrowRight: (index + 1) % options.length,
       ArrowUp: (index - 1 + options.length) % options.length,
+      ArrowLeft: (index - 1 + options.length) % options.length,
       Home: 0,
       End: options.length - 1,
     }
@@ -52,6 +57,8 @@ export default function TableSelector({ selected, onSelect, itemCounts = {} }: T
       options[moves[e.key]]?.focus()
     }
   }
+
+  const openTables = Object.values(itemCounts).filter(Boolean).length
 
   return (
     <div className="relative" onKeyDown={handleKeyDown}>
@@ -63,52 +70,63 @@ export default function TableSelector({ selected, onSelect, itemCounts = {} }: T
         aria-expanded={isOpen}
         aria-controls={listId}
         aria-label={`Mesa: ${selected.name}. Cambiar mesa`}
-        className="flex items-center gap-2 bg-surface-card border border-white/5 rounded-xl px-3 py-2 font-label-md text-label-md text-text-primary hover:border-primary/30 transition-all cursor-pointer w-full"
+        className={`flex h-11 items-center gap-2 rounded-xl border pl-3 pr-2 text-sm font-semibold transition-colors ${
+          isOpen
+            ? 'border-brand bg-brand-soft text-ink'
+            : 'border-line-strong bg-surface-raised text-ink hover:bg-surface-hover'
+        }`}
       >
-        <Icon name="table_restaurant" className="text-base text-primary" />
-        <span className="flex-1 text-left">{selected.name}</span>
+        <Icon name="table_restaurant" className="text-[20px] text-brand" />
+        <span className="whitespace-nowrap">{selected.name}</span>
         <Icon
           name="expand_more"
-          className={`text-base text-text-secondary transition-transform ${isOpen ? 'rotate-180' : ''}`}
+          className={`text-[20px] text-ink-subtle transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
         />
       </button>
 
       {isOpen && (
         <>
           <div className="fixed inset-0 z-30" onClick={() => setIsOpen(false)} aria-hidden="true" />
-          <ul
-            ref={listRef}
-            id={listId}
-            aria-label="Mesas"
-            className="absolute top-full right-0 min-w-full mt-1 bg-surface-container-high border border-white/5 rounded-xl shadow-xl z-40 overflow-hidden"
-          >
-            {tables.map(table => {
-              const isSelected = table.id === selected.id
-              return (
-                <li key={table.id}>
-                  <button
-                    type="button"
-                    onClick={() => choose(table)}
-                    aria-pressed={isSelected}
-                    className={`w-full flex items-center gap-2 px-3 py-2.5 font-label-md text-label-md whitespace-nowrap transition-colors cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary ${
-                      isSelected
-                        ? 'bg-primary-container text-on-primary-container'
-                        : 'text-text-primary hover:bg-surface-hover/50'
-                    }`}
-                  >
-                    <Icon name="table_restaurant" className="text-base" />
-                    <span className="flex-1">{table.name}</span>
-                    {itemCounts[table.id] ? (
-                      <span className="ml-3 min-w-[1.5rem] rounded-full bg-primary/20 text-primary px-1.5 text-center font-label-sm text-label-sm">
-                        {itemCounts[table.id]}
-                        <span className="sr-only"> artículos en pedido</span>
-                      </span>
-                    ) : null}
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
+          <div className="absolute right-0 top-full z-40 mt-2 w-[min(20rem,calc(100vw-2rem))] origin-top-right rounded-2xl bg-surface-overlay p-3 shadow-overlay animate-pop-in">
+            <div className="mb-2 flex items-baseline justify-between px-1">
+              <p className="eyebrow">Mesas</p>
+              <p className="text-xs text-ink-subtle">
+                {openTables === 0 ? 'Todas libres' : `${openTables} con pedido`}
+              </p>
+            </div>
+            <ul ref={listRef} id={listId} aria-label="Mesas" className="grid grid-cols-2 gap-2">
+              {tables.map(table => {
+                const isSelected = table.id === selected.id
+                const count = itemCounts[table.id]
+                return (
+                  <li key={table.id}>
+                    <button
+                      type="button"
+                      onClick={() => choose(table)}
+                      aria-pressed={isSelected}
+                      className={`flex w-full flex-col items-start rounded-xl border px-3 py-2.5 text-left transition-colors ${
+                        isSelected
+                          ? 'border-brand bg-brand-soft'
+                          : 'border-line bg-surface-raised hover:border-line-strong hover:bg-surface-hover'
+                      }`}
+                    >
+                      <span className="text-sm font-semibold text-ink">{table.name}</span>
+                      {count ? (
+                        <span className="mt-0.5 inline-flex items-center gap-1 text-xs font-medium text-brand">
+                          <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
+                          {count}
+                          <span className="sr-only"> artículos en pedido</span>
+                          <span aria-hidden="true"> art.</span>
+                        </span>
+                      ) : (
+                        <span className="mt-0.5 text-xs text-ink-subtle">Libre</span>
+                      )}
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
         </>
       )}
     </div>

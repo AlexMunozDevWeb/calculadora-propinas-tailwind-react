@@ -1,63 +1,66 @@
 import { formatCurrency, formatPercent } from '../../helpers'
 import { useOrderContext } from '../../context/OrderContext'
 import Icon from '../ui/Icon'
+import Button from '../ui/Button'
 import { VAT_RATE } from '../../config'
 
 type OrderSummaryProps = {
   onPlaceOrder: () => void
+  onSplitBill: () => void
 }
 
-export default function OrderSummary({ onPlaceOrder }: OrderSummaryProps) {
+function Row({ label, value, tone = 'muted' }: { label: string; value: string; tone?: 'muted' | 'brand' }) {
+  return (
+    <div className={`flex justify-between text-sm ${tone === 'brand' ? 'text-brand' : 'text-ink-muted'}`}>
+      <dt>{label}</dt>
+      <dd className="tabular-nums">{value}</dd>
+    </div>
+  )
+}
+
+/** Pie del pedido: desglose, total y acciones. Siempre visible, aunque la lista haga scroll. */
+export default function OrderSummary({ onPlaceOrder, onSplitBill }: OrderSummaryProps) {
   const { order, tip, discount, totalItems, subtotal, discountAmount, tipAmount, total, vatIncluded } =
     useOrderContext()
 
   return (
-    <>
-      <div className="space-y-1 mb-stack-md">
-        <div className="flex justify-between font-label-sm text-label-sm text-text-secondary">
-          <span>Artículos ({totalItems})</span>
-          <span>{formatCurrency(subtotal)}</span>
-        </div>
-
+    <div>
+      <dl className="space-y-1.5">
+        <Row
+          label={`Subtotal · ${totalItems} ${totalItems === 1 ? 'artículo' : 'artículos'}`}
+          value={formatCurrency(subtotal)}
+        />
         {discount && (
-          <div className="flex justify-between font-label-sm text-label-sm text-green-400">
-            <span>
-              Descuento (
-              {discount.type === 'percentage' ? formatPercent(discount.value) : formatCurrency(discount.value)})
-            </span>
-            <span>-{formatCurrency(discountAmount)}</span>
-          </div>
+          <Row
+            tone="brand"
+            label={`Descuento${discount.type === 'percentage' ? ` (${formatPercent(discount.value)})` : ''}`}
+            value={`−${formatCurrency(discountAmount)}`}
+          />
         )}
+        {tip > 0 && <Row label={`Propina (${formatPercent(tip)})`} value={formatCurrency(tipAmount)} />}
 
-        {tip > 0 && (
-          <div className="flex justify-between font-label-sm text-label-sm text-text-secondary">
-            <span>Propina ({formatPercent(tip)})</span>
-            <span>{formatCurrency(tipAmount)}</span>
-          </div>
-        )}
-
-        <div className="border-t border-white/5 pt-2 mt-2" aria-live="polite" aria-atomic="true">
-          <div className="flex justify-between items-end">
-            <span className="font-label-sm text-label-sm text-text-secondary">Total a Pagar</span>
-            <span className="font-headline-lg-mobile text-headline-md-mobile text-primary">
-              {formatCurrency(total)}
+        <div className="flex items-end justify-between border-t border-line pt-3" aria-live="polite" aria-atomic="true">
+          <dt className="text-sm font-semibold text-ink">
+            Total
+            <span className="block text-xs font-normal text-ink-subtle">
+              IVA incluido ({formatPercent(VAT_RATE)}):{' '}
+              <span className="tabular-nums">{formatCurrency(vatIncluded)}</span>
             </span>
-          </div>
-          <p className="text-right font-label-sm text-label-sm text-text-secondary">
-            IVA incluido ({formatPercent(VAT_RATE)}): {formatCurrency(vatIncluded)}
-          </p>
+          </dt>
+          <dd className="text-3xl font-extrabold tracking-tight tabular-nums text-ink">{formatCurrency(total)}</dd>
         </div>
-      </div>
+      </dl>
 
-      <button
-        type="button"
-        className="w-full bg-primary hover:bg-primary/80 text-on-primary py-2 mb-2 rounded-xl font-headline-md text-headline-sm shadow-lg shadow-emerald-900/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
-        disabled={order.length === 0}
-        onClick={onPlaceOrder}
-      >
-        <Icon name="check_circle" />
-        Guardar Pedido
-      </button>
-    </>
+      <div className="mt-4 flex gap-2">
+        <Button variant="secondary" size="lg" onClick={onSplitBill} aria-label="Dividir cuenta" title="Dividir cuenta">
+          <Icon name="group" className="text-[20px]" />
+          <span className="hidden lg:inline">Dividir</span>
+        </Button>
+        <Button variant="primary" size="lg" className="flex-1" disabled={order.length === 0} onClick={onPlaceOrder}>
+          <Icon name="check_circle" className="text-[20px]" />
+          Guardar pedido
+        </Button>
+      </div>
+    </div>
   )
 }

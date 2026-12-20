@@ -1,27 +1,57 @@
-import { MenuItem } from '../../types'
+import type { MenuItem } from '../../types'
 import { formatCurrency } from '../../helpers'
 import Icon from '../ui/Icon'
+import { categoryIcon, categoryTint } from './categoryTheme'
 
 type MenuItemCardProps = {
   item: MenuItem
+  /** Unidades de este plato en el pedido actual */
+  quantity: number
   onAdd: (item: MenuItem) => void
 }
 
-export default function MenuItemCard({ item, onAdd }: MenuItemCardProps) {
+/** Tarjeta de plato: toda la tarjeta es el botón de añadir (objetivo táctil grande). */
+export default function MenuItemCard({ item, quantity, onAdd }: MenuItemCardProps) {
   const price = formatCurrency(item.price)
+  const inOrder = quantity > 0
 
   return (
     <button
       type="button"
-      aria-label={`Añadir ${item.name}, ${price}`}
-      className="bg-surface-card rounded-lg p-4 border border-white/5 shadow-sm hover:shadow-[0_20px_25px_-5px_rgba(0,0,0,0.3)] hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col items-center text-center w-full"
       onClick={() => onAdd(item)}
+      aria-label={`Añadir ${item.name}, ${price}${inOrder ? `. ${quantity} en el pedido` : ''}`}
+      className={`group relative flex h-full min-h-[8.5rem] w-full flex-col rounded-2xl border bg-surface-raised p-4 text-left shadow-card transition-[background-color,border-color,transform] duration-150 hover:bg-surface-hover active:scale-[0.98] ${
+        inOrder ? 'border-brand/50' : 'border-line hover:border-line-strong'
+      }`}
     >
-      <div className="w-14 h-14 rounded-full bg-surface mb-3 flex items-center justify-center">
-        <Icon name="restaurant" className="text-3xl text-text-secondary" />
+      <div className="mb-3 flex items-start justify-between">
+        <span
+          className={`inline-flex h-10 w-10 items-center justify-center rounded-xl ${categoryTint(item.categoryId)}`}
+        >
+          <Icon name={categoryIcon(item.categoryId)} className="text-[22px]" />
+        </span>
+        {inOrder && (
+          <span
+            key={quantity}
+            aria-hidden="true"
+            className="inline-flex h-6 min-w-[1.5rem] items-center justify-center rounded-full bg-brand px-1.5 text-xs font-bold tabular-nums text-brand-ink animate-bump"
+          >
+            {quantity}
+          </span>
+        )}
       </div>
-      <span className="font-label-md text-label-sm text-text-primary mb-1 leading-tight">{item.name}</span>
-      <span className="font-label-md text-label-sm text-primary">{price}</span>
+
+      <span className="line-clamp-2 text-sm font-semibold leading-snug text-ink">{item.name}</span>
+
+      <div className="mt-auto flex items-center justify-between pt-3">
+        <span className="text-base font-bold tabular-nums text-ink">{price}</span>
+        <span
+          aria-hidden="true"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-brand-ink"
+        >
+          <Icon name="add" className="text-[20px]" />
+        </span>
+      </div>
     </button>
   )
 }

@@ -33,7 +33,7 @@ function usedIcons(): Set<string> {
 describe('iconos de Material Symbols', () => {
   it('lee el código fuente de la app', () => {
     expect(Object.keys(sources).length).toBeGreaterThan(20)
-    expect(usedIcons().has('shopping_cart')).toBe(true)
+    expect(usedIcons().has('table_restaurant')).toBe(true)
   })
 
   it('todos los iconos usados en el código se cargan en index.html', () => {

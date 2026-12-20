@@ -1,4 +1,4 @@
-import { OrderItem } from '../../types'
+import type { OrderItem } from '../../types'
 import { formatCurrency } from '../../helpers'
 import IconButton from '../ui/IconButton'
 
@@ -8,45 +8,54 @@ type CartItemProps = {
   onRemove: (id: number) => void
 }
 
+/**
+ * Línea del pedido. El nombre ocupa todo el ancho (sin recortes) y las cantidades van en un
+ * control +/−; con una sola unidad, "−" se convierte en "eliminar" para no duplicar botones.
+ */
 export default function CartItem({ item, onUpdateQuantity, onRemove }: CartItemProps) {
+  const isLast = item.quantity === 1
+
   return (
-    <li className="flex items-center gap-3 py-2 border-b border-slate-700/50">
-      <div className="bg-surface-card rounded p-1 min-w-[28px] text-center" aria-hidden="true">
-        <span className="font-label-sm text-label-sm text-text-primary">{item.quantity}x</span>
+    <li className="flex gap-3 py-3">
+      <div className="min-w-0 flex-1">
+        <p className="text-sm font-semibold leading-snug text-ink">{item.name}</p>
+        <p className="mt-0.5 text-xs tabular-nums text-ink-subtle">{formatCurrency(item.price)} / ud.</p>
       </div>
 
-      <div className="flex-1 min-w-0">
-        <span className="font-body-md text-body-md text-text-primary block truncate">{item.name}</span>
-        <span className="font-label-sm text-label-sm text-text-secondary">{formatCurrency(item.price)}</span>
+      <div className="flex shrink-0 flex-col items-end gap-2">
+        <span className="text-sm font-bold tabular-nums text-ink">{formatCurrency(item.price * item.quantity)}</span>
+        <div className="flex items-center rounded-full border border-line bg-surface-sunken">
+          {isLast ? (
+            <IconButton
+              icon="delete"
+              variant="danger"
+              size="sm"
+              className="rounded-full"
+              label={`Eliminar ${item.name} del pedido`}
+              onClick={() => onRemove(item.id)}
+            />
+          ) : (
+            <IconButton
+              icon="remove"
+              size="sm"
+              className="rounded-full"
+              label={`Quitar una unidad de ${item.name}`}
+              onClick={() => onUpdateQuantity(item.id, -1)}
+            />
+          )}
+          <span className="w-7 text-center text-sm font-bold tabular-nums text-ink">
+            <span className="sr-only">Cantidad: </span>
+            {item.quantity}
+          </span>
+          <IconButton
+            icon="add"
+            size="sm"
+            className="rounded-full"
+            label={`Añadir una unidad de ${item.name}`}
+            onClick={() => onUpdateQuantity(item.id, 1)}
+          />
+        </div>
       </div>
-
-      <div className="flex items-center gap-1">
-        <IconButton
-          icon="remove"
-          label={`Quitar una unidad de ${item.name}`}
-          onClick={() => onUpdateQuantity(item.id, -1)}
-        />
-        <span className="font-label-md text-label-md text-text-primary w-6 text-center">
-          <span className="sr-only">Cantidad: </span>
-          {item.quantity}
-        </span>
-        <IconButton
-          icon="add"
-          label={`Añadir una unidad de ${item.name}`}
-          onClick={() => onUpdateQuantity(item.id, 1)}
-        />
-      </div>
-
-      <span className="font-label-md text-label-md text-primary min-w-[60px] text-right">
-        {formatCurrency(item.price * item.quantity)}
-      </span>
-
-      <IconButton
-        icon="delete"
-        variant="danger"
-        label={`Eliminar ${item.name} del pedido`}
-        onClick={() => onRemove(item.id)}
-      />
     </li>
   )
 }

@@ -8,7 +8,7 @@ type OrderTicketProps = TableOrder & {
   placedAt?: string
 }
 
-/** Desglose del pedido tipo ticket: se usa al confirmar y en el historial. */
+/** Desglose del pedido con aspecto de ticket: se usa al confirmar y en el historial. */
 export default function OrderTicket({
   tableName,
   order,
@@ -19,13 +19,13 @@ export default function OrderTicket({
   placedAt,
 }: OrderTicketProps) {
   return (
-    <div className="bg-surface-card rounded-xl p-4 border border-white/5 font-label-md text-label-md text-text-primary">
-      <div className="flex justify-between text-text-secondary font-label-sm text-label-sm mb-3">
+    <div className="rounded-xl bg-surface-sunken p-4 text-sm text-ink">
+      <div className="mb-3 flex justify-between text-xs font-medium text-ink-subtle">
         <span>{tableName}</span>
         {placedAt && <time dateTime={placedAt}>{formatDateTime(placedAt)}</time>}
       </div>
 
-      <table className="w-full mb-3">
+      <table className="w-full">
         <caption className="sr-only">Artículos del pedido</caption>
         <thead className="sr-only">
           <tr>
@@ -37,44 +37,47 @@ export default function OrderTicket({
         <tbody>
           {order.map(item => (
             <tr key={item.id} className="align-top">
-              <td className="pr-2 text-text-secondary whitespace-nowrap">{item.quantity}×</td>
-              <td className="pr-2 w-full">{item.name}</td>
-              <td className="text-right whitespace-nowrap">{formatCurrency(item.price * item.quantity)}</td>
+              <td className="whitespace-nowrap py-1 pr-3 tabular-nums text-ink-subtle">{item.quantity}×</td>
+              <td className="w-full py-1 pr-3">{item.name}</td>
+              <td className="whitespace-nowrap py-1 text-right tabular-nums">
+                {formatCurrency(item.price * item.quantity)}
+              </td>
             </tr>
           ))}
         </tbody>
       </table>
 
-      <dl className="border-t border-white/5 pt-2 space-y-1 font-label-sm text-label-sm">
-        <div className="flex justify-between text-text-secondary">
+      <dl className="mt-3 space-y-1 border-t border-dashed border-line-strong pt-3">
+        <div className="flex justify-between text-ink-muted">
           <dt>Subtotal ({totals.totalItems} art.)</dt>
-          <dd>{formatCurrency(totals.subtotal)}</dd>
+          <dd className="tabular-nums">{formatCurrency(totals.subtotal)}</dd>
         </div>
         {discount && (
-          <div className="flex justify-between text-green-400">
+          <div className="flex justify-between text-brand">
             <dt>Descuento</dt>
-            <dd>-{formatCurrency(totals.discountAmount)}</dd>
+            <dd className="tabular-nums">−{formatCurrency(totals.discountAmount)}</dd>
           </div>
         )}
         {tip > 0 && (
-          <div className="flex justify-between text-text-secondary">
+          <div className="flex justify-between text-ink-muted">
             <dt>Propina ({formatPercent(tip)})</dt>
-            <dd>{formatCurrency(totals.tipAmount)}</dd>
+            <dd className="tabular-nums">{formatCurrency(totals.tipAmount)}</dd>
           </div>
         )}
-        <div className="flex justify-between items-end pt-1 font-label-md text-label-md">
-          <dt>Total</dt>
-          <dd className="font-headline-lg-mobile text-title-lg text-primary">{formatCurrency(totals.total)}</dd>
+        <div className="flex items-baseline justify-between border-t border-dashed border-line-strong pt-2 mt-2">
+          <dt className="font-semibold">Total</dt>
+          <dd className="text-xl font-extrabold tabular-nums">{formatCurrency(totals.total)}</dd>
         </div>
-        <div className="flex justify-between text-text-secondary">
+        <div className="flex justify-between text-xs text-ink-subtle">
           <dt>IVA incluido ({formatPercent(VAT_RATE)})</dt>
-          <dd>{formatCurrency(totals.vatIncluded)}</dd>
+          <dd className="tabular-nums">{formatCurrency(totals.vatIncluded)}</dd>
         </div>
       </dl>
 
       {orderNotes && (
-        <p className="mt-3 pt-2 border-t border-white/5 font-label-sm text-label-sm text-text-secondary">
-          <span className="text-text-primary">Notas:</span> {orderNotes}
+        <p className="mt-3 rounded-lg bg-surface-raised px-3 py-2 text-xs text-ink-muted">
+          <span className="font-semibold text-ink">Notas: </span>
+          {orderNotes}
         </p>
       )}
     </div>

@@ -5,20 +5,22 @@ type IconButtonProps = {
   /** Nombre accesible del botón: obligatorio porque el botón no tiene texto visible. */
   label: string
   onClick?: () => void
-  variant?: 'primary' | 'danger' | 'ghost'
+  variant?: 'ghost' | 'danger' | 'soft'
   size?: 'sm' | 'md'
   disabled?: boolean
+  className?: string
 }
 
-const iconVariants = {
-  primary: 'bg-primary-container text-on-primary-container hover:bg-primary-container/80',
-  danger: 'text-destructive hover:bg-destructive/10',
-  ghost: 'text-text-secondary hover:text-text-primary hover:bg-surface-hover/50',
+const variants = {
+  ghost: 'text-ink-muted hover:text-ink hover:bg-surface-hover',
+  danger: 'text-ink-muted hover:text-danger hover:bg-danger-soft',
+  soft: 'bg-surface-hover text-ink hover:bg-line-strong',
 }
 
-const iconSizes = {
-  sm: 'w-7 h-7',
-  md: 'w-9 h-9',
+// 32 px en listas densas, 40 px como tamaño táctil estándar
+const sizes = {
+  sm: 'w-8 h-8 text-[18px]',
+  md: 'w-10 h-10 text-[20px]',
 }
 
 export default function IconButton({
@@ -26,8 +28,9 @@ export default function IconButton({
   label,
   onClick,
   variant = 'ghost',
-  size = 'sm',
+  size = 'md',
   disabled,
+  className = '',
 }: IconButtonProps) {
   return (
     <button
@@ -36,13 +39,9 @@ export default function IconButton({
       disabled={disabled}
       aria-label={label}
       title={label}
-      className={`
-        rounded-lg flex items-center justify-center transition-all cursor-pointer
-        disabled:opacity-50 disabled:cursor-not-allowed
-        ${iconVariants[variant]} ${iconSizes[size]}
-      `}
+      className={`inline-flex shrink-0 items-center justify-center rounded-lg transition-colors active:scale-95 disabled:pointer-events-none disabled:opacity-40 ${variants[variant]} ${sizes[size]} ${className}`}
     >
-      <Icon name={icon} className="text-base" />
+      <Icon name={icon} className="text-[1em]" />
     </button>
   )
 }

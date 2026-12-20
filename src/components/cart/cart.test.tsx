@@ -6,6 +6,7 @@ import TipSelector from './TipSelector'
 import OrderNotes from './OrderNotes'
 import CartItem from './CartItem'
 import TableSelector from './TableSelector'
+import Disclosure from '../ui/Disclosure'
 
 afterEach(cleanup)
 
@@ -91,7 +92,7 @@ describe('Accesibilidad: etiquetas y nombres', () => {
 
   it('las notas tienen etiqueta asociada', () => {
     render(<OrderNotes notes="" onChange={() => {}} />)
-    expect(screen.getByLabelText('Notas del Pedido').tagName).toBe('TEXTAREA')
+    expect(screen.getByLabelText('Notas del pedido').tagName).toBe('TEXTAREA')
   })
 
   it('los botones de un artículo dicen qué hacen y los iconos están ocultos', () => {
@@ -106,10 +107,50 @@ describe('Accesibilidad: etiquetas y nombres', () => {
     )
     expect(screen.getByRole('button', { name: 'Añadir una unidad de Tiramisú' })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Quitar una unidad de Tiramisú' })).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Eliminar Tiramisú del pedido' })).toBeTruthy()
     const icons = container.querySelectorAll('.material-symbols-outlined')
     expect(icons.length).toBeGreaterThan(0)
     icons.forEach(icon => expect(icon.getAttribute('aria-hidden')).toBe('true'))
+  })
+
+  it('con una sola unidad, "−" pasa a ser "eliminar" y llama a onRemove', () => {
+    const onRemove = vi.fn()
+    const onUpdateQuantity = vi.fn()
+    render(
+      <ul>
+        <CartItem
+          item={{ id: 1, name: 'Tiramisú', price: 35, categoryId: 3, quantity: 1 }}
+          onUpdateQuantity={onUpdateQuantity}
+          onRemove={onRemove}
+        />
+      </ul>,
+    )
+    expect(screen.queryByRole('button', { name: 'Quitar una unidad de Tiramisú' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Eliminar Tiramisú del pedido' }))
+    expect(onRemove).toHaveBeenCalledWith(1)
+    expect(onUpdateQuantity).not.toHaveBeenCalled()
+  })
+
+  it('la opción "sin propina" tiene un nombre accesible completo', () => {
+    render(<TipSelector tip={0} setTip={() => {}} base={100} />)
+    expect(screen.getByRole('button', { name: 'Sin propina' }).getAttribute('aria-pressed')).toBe('true')
+    expect(screen.getByRole('button', { name: '20%' }).textContent).toContain('20,00')
+  })
+})
+
+describe('Disclosure', () => {
+  it('pliega y despliega su contenido, con aria-expanded', () => {
+    render(
+      <Disclosure icon="sell" title="Descuento">
+        <p>Contenido</p>
+      </Disclosure>,
+    )
+    const toggle = screen.getByRole('button', { name: /Descuento/ })
+    expect(toggle.getAttribute('aria-expanded')).toBe('false')
+    // Plegado sigue montado (conserva lo escrito) pero oculto con "hidden"
+    expect(screen.getByText('Contenido').closest('[hidden]')).not.toBeNull()
+    fireEvent.click(toggle)
+    expect(toggle.getAttribute('aria-expanded')).toBe('true')
+    expect(screen.getByText('Contenido').closest('[hidden]')).toBeNull()
   })
 })
 

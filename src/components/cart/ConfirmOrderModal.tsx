@@ -15,31 +15,37 @@ export default function ConfirmOrderModal({ isOpen, onClose, onConfirm }: Confir
   const ctx = useOrderContext()
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title={`Guardar pedido · ${ctx.table.name}`}>
-      <div className="space-y-4">
-        <div className="max-h-[55vh] overflow-y-auto custom-scrollbar">
-          <OrderTicket
-            tableName={ctx.table.name}
-            order={ctx.order}
-            tip={ctx.tip}
-            discount={ctx.discount}
-            orderNotes={ctx.orderNotes}
-            totals={ctx}
-          />
-        </div>
-        <p className="font-label-sm text-label-sm text-text-secondary">
-          Se vaciará el pedido de la mesa y el ticket quedará en el historial.
-        </p>
-        <div className="flex gap-2">
-          <Button variant="secondary" fullWidth onClick={onClose}>
-            Seguir editando
-          </Button>
-          <Button variant="primary" fullWidth onClick={onConfirm}>
-            <Icon name="check_circle" className="text-base" />
-            Confirmar
-          </Button>
-        </div>
-      </div>
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title={`Guardar pedido · ${ctx.table.name}`}
+      subtitle="Revisa el ticket antes de confirmar"
+      footer={
+        <>
+          <p className="mb-3 flex items-start gap-2 text-xs text-ink-muted">
+            <Icon name="info" className="text-[16px]" />
+            Se vaciará el pedido de la mesa y el ticket quedará en el historial.
+          </p>
+          <div className="flex gap-2">
+            <Button variant="secondary" fullWidth onClick={onClose}>
+              Seguir editando
+            </Button>
+            <Button variant="primary" fullWidth onClick={onConfirm}>
+              <Icon name="check_circle" className="text-[20px]" />
+              Confirmar
+            </Button>
+          </div>
+        </>
+      }
+    >
+      <OrderTicket
+        tableName={ctx.table.name}
+        order={ctx.order}
+        tip={ctx.tip}
+        discount={ctx.discount}
+        orderNotes={ctx.orderNotes}
+        totals={ctx}
+      />
     </Modal>
   )
 }

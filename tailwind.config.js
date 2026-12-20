@@ -1,105 +1,82 @@
-/** @type {import('tailwindcss').Config} */
+/**
+ * Sistema de diseño de LuxeDine POS (ver docs/DISENO.md).
+ *
+ * Tokens semánticos, no de valor: los componentes dicen "superficie elevada" o "texto secundario",
+ * no "slate-800". Cambiar el tema es cambiar este archivo.
+ *
+ * Contraste (WCAG 2.2, mínimo AA 4,5:1) sobre surface-raised #172238 / surface-hover #22304B:
+ *   ink 14,5 / 12,0 · ink-muted 7,3 / 6,1 · ink-subtle 5,6 / 4,7 · brand 8,3 / 6,9
+ *   brand-ink sobre brand 8,2:1
+ *
+ * @type {import('tailwindcss').Config}
+ */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
-  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        'on-error': '#690005',
-        'text-secondary': '#94A3B8',
-        'surface-container': '#171f33',
-        'on-secondary': '#003824',
-        'surface-hover': '#334155',
-        background: '#0b1326',
-        'on-tertiary': '#233144',
-        'surface-container-high': '#222a3d',
-        'on-error-container': '#ffdad6',
-        surface: '#0b1326',
-        'on-secondary-fixed-variant': '#005236',
-        'primary-fixed-dim': '#68dba9',
-        'on-tertiary-container': '#1c2a3d',
-        'surface-container-lowest': '#060e20',
-        outline: '#87948b',
-        'tertiary-fixed-dim': '#b9c7e0',
-        tertiary: '#b9c7e0',
-        'secondary-fixed-dim': '#4edea3',
-        'surface-card': '#1E293B',
-        'on-tertiary-fixed-variant': '#3a485c',
-        primary: '#68dba9',
-        'text-primary': '#F8FAFC',
-        'on-surface': '#dae2fd',
-        'on-primary-fixed': '#002114',
-        'on-primary-fixed-variant': '#005137',
-        'tertiary-fixed': '#d5e3fd',
-        'on-primary-container': '#00311f',
-        'inverse-surface': '#dae2fd',
-        'tertiary-container': '#8392a9',
-        'on-secondary-fixed': '#002113',
-        'primary-fixed': '#85f8c4',
-        'error-container': '#93000a',
-        error: '#ffb4ab',
-        'primary-container': '#25a475',
-        'inverse-primary': '#006c4a',
-        secondary: '#4edea3',
-        'on-background': '#dae2fd',
-        'outline-variant': '#3d4a42',
-        destructive: '#DC2626',
-        'surface-tint': '#68dba9',
-        'surface-container-low': '#131b2e',
-        'secondary-fixed': '#6ffbbe',
-        'border-subtle': 'rgba(51, 65, 85, 0.5)',
-        'inverse-on-surface': '#283044',
-        'surface-variant': '#2d3449',
-        'on-tertiary-fixed': '#0d1c2f',
-        'on-primary': '#003825',
-        'secondary-container': '#00a572',
-        'surface-bright': '#31394d',
-        'surface-dim': '#0b1326',
-        'on-secondary-container': '#00311f',
-        'on-surface-variant': '#bccac0',
-        'surface-container-highest': '#2d3449',
-      },
-      borderRadius: {
-        DEFAULT: '0.25rem',
-        lg: '0.5rem',
-        xl: '0.75rem',
-        full: '9999px',
-      },
-      spacing: {
-        'margin-desktop': '40px',
-        'stack-sm': '8px',
-        'gutter-mobile': '16px',
-        'stack-md': '16px',
-        'gutter-desktop': '24px',
-        'container-max': '1280px',
-        'margin-mobile': '20px',
-        'stack-lg': '32px',
-        safe: 'env(safe-area-inset-bottom)',
-        header: '4.5rem',
+        // Fondo de la página
+        canvas: '#0B1220',
+        // Capas de superficie, de más baja a más alta
+        surface: {
+          sunken: '#0E1626', // campos de formulario
+          DEFAULT: '#111A2E', // paneles (columna del pedido)
+          raised: '#172238', // tarjetas
+          overlay: '#1C2840', // diálogos, menús desplegables, avisos
+          hover: '#22304B',
+        },
+        // Bordes y separadores
+        line: {
+          DEFAULT: 'rgba(148, 163, 184, 0.12)',
+          strong: 'rgba(148, 163, 184, 0.24)',
+        },
+        // Texto
+        ink: {
+          DEFAULT: '#F1F5F9',
+          muted: '#A3B1C6', // texto secundario
+          subtle: '#8D9BB1', // ayudas y placeholders (≥ 4,5:1 incluso sobre surface-hover)
+        },
+        // Color de marca: acciones principales, selección e importes
+        brand: {
+          DEFAULT: '#34D399',
+          strong: '#10B981',
+          soft: 'rgba(52, 211, 153, 0.12)',
+          ink: '#04291B', // texto sobre fondo brand
+        },
+        danger: {
+          DEFAULT: '#F87171',
+          soft: 'rgba(248, 113, 113, 0.12)',
+        },
       },
       fontFamily: {
-        'headline-lg-mobile': ['Plus Jakarta Sans'],
-        'title-lg': ['Plus Jakarta Sans'],
-        'label-md': ['Plus Jakarta Sans'],
-        'headline-md': ['Plus Jakarta Sans'],
-        'body-lg': ['Plus Jakarta Sans'],
-        'headline-lg': ['Plus Jakarta Sans'],
-        'display-lg': ['Plus Jakarta Sans'],
-        'body-md': ['Plus Jakarta Sans'],
-        'label-sm': ['Plus Jakarta Sans'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
       },
-      fontSize: {
-        'headline-lg-mobile': ['24px', { lineHeight: '1.2', fontWeight: '700' }],
-        'title-lg': ['20px', { lineHeight: '1.4', fontWeight: '600' }],
-        'label-md': ['14px', { lineHeight: '1.4', letterSpacing: '0.01em', fontWeight: '600' }],
-        'headline-md': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
-        'body-lg': ['18px', { lineHeight: '1.6', fontWeight: '400' }],
-        'headline-lg': ['32px', { lineHeight: '1.2', fontWeight: '700' }],
-        'display-lg': ['48px', { lineHeight: '1.2', letterSpacing: '-0.02em', fontWeight: '800' }],
-        'body-md': ['16px', { lineHeight: '1.6', fontWeight: '400' }],
-        'label-sm': ['12px', { lineHeight: '1.4', letterSpacing: '0.05em', fontWeight: '500' }],
-        'headline-md-mobile': ['22px', { lineHeight: '1.3', fontWeight: '700' }],
-        'headline-sm': ['18px', { lineHeight: '1.4', fontWeight: '600' }],
+      spacing: {
+        header: '4rem',
+        safe: 'env(safe-area-inset-bottom)',
+      },
+      maxWidth: {
+        app: '1440px',
+      },
+      boxShadow: {
+        card: '0 1px 2px rgba(0, 0, 0, 0.25)',
+        overlay: '0 24px 48px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(148, 163, 184, 0.12)',
+        bar: '0 -8px 24px rgba(0, 0, 0, 0.35)',
+      },
+      keyframes: {
+        'fade-in': { from: { opacity: '0' }, to: { opacity: '1' } },
+        'pop-in': {
+          from: { opacity: '0', transform: 'translateY(8px) scale(0.98)' },
+          to: { opacity: '1', transform: 'none' },
+        },
+        'sheet-in': { from: { transform: 'translateY(100%)' }, to: { transform: 'none' } },
+        bump: { '0%, 100%': { transform: 'scale(1)' }, '40%': { transform: 'scale(1.25)' } },
+      },
+      animation: {
+        'fade-in': 'fade-in 150ms ease-out',
+        'pop-in': 'pop-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'sheet-in': 'sheet-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1)',
+        bump: 'bump 300ms ease-out',
       },
     },
   },

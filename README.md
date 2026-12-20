@@ -26,12 +26,17 @@ Demo: https://calculadora-propinas-tailwind-react.netlify.app/
 - Dividir la cuenta entre 2 y 20 personas, cuadrando los céntimos
 - Importes en euros con formato español; los campos numéricos aceptan coma decimal
 
-**Interfaz**
+**Interfaz** (detalles en [docs/DISENO.md](docs/DISENO.md))
 
-- Escritorio: resumen del pedido en una columna lateral fija
-- Móvil: el pedido va en un panel inferior desplegable; al añadir un plato aparece un aviso y un contador
-- Accesible con teclado y lector de pantalla: diálogos con foco atrapado y Esc, botones con nombre accesible, avisos `aria-live`
-- Modo oscuro, tipografía Plus Jakarta Sans e iconos Material Symbols
+- Menú agrupado por categorías con color e icono propios; cada tarjeta muestra cuántas unidades hay ya en el pedido
+- Búsqueda y filtros fijos al hacer scroll, con atajo `/` para buscar
+- Escritorio: pedido en una columna lateral con el total y "Guardar pedido" siempre visibles
+- Móvil: barra inferior con artículos y total que abre el pedido en una hoja; al añadir un plato aparece un aviso
+- Propina en un control segmentado que muestra cuánto supone cada porcentaje; descuento y notas plegables
+- Selector de mesas en cuadrícula con el estado de cada mesa (libre o con pedido)
+- Diálogos como hojas inferiores en móvil
+- Accesible: contraste AA comprobado, foco visible, objetivos táctiles amplios, teclado y lector de pantalla, "reducir movimiento"
+- Modo oscuro con tokens de color semánticos, Plus Jakarta Sans e iconos Material Symbols
 
 ## Tecnologías
 
@@ -96,9 +101,9 @@ calculadora-propinas-tailwind-react/
 ├── public/favicon.svg
 ├── eslint.config.js               # ESLint (flat config)
 ├── .prettierrc.json               # Prettier
-├── tailwind.config.js             # Colores, tipografías y espaciados del diseño
+├── tailwind.config.js             # Tokens del sistema de diseño (docs/DISENO.md)
 ├── vite.config.ts                 # Vite + configuración de Vitest
-├── docs/                          # Documentación técnica y material de Stitch
+├── docs/                          # Sistema de diseño, documentación técnica y Stitch
 ├── opencode.json, .env.template   # Diseño con Stitch (opcional, ver abajo)
 └── src/
     ├── main.tsx                   # Punto de entrada (envuelve App en OrderProvider)
@@ -115,8 +120,8 @@ calculadora-propinas-tailwind-react/
     │   └── useMediaQuery.ts       # Escritorio vs. móvil
     ├── context/                   # OrderContext y OrderProvider
     └── components/
-        ├── ui/                    # Button, IconButton, Icon, Modal, Toast
-        ├── menu/                  # SearchBar, CategoryFilter, MenuItemCard
+        ├── ui/                    # Button, IconButton, Icon, Modal, Disclosure, Toast
+        ├── menu/                  # SearchBar, CategoryFilter, MenuItemCard, colores de categoría
         └── cart/                  # Panel del pedido, propina, descuento, ticket,
                                    # confirmación, historial y división de cuenta
 ```

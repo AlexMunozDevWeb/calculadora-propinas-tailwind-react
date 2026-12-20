@@ -1,19 +1,21 @@
 import { useId, useState } from 'react'
-import { formatPercent, parseDecimal, sanitizeDecimalInput } from '../../helpers'
+import { formatCurrency, parseDecimal, roundMoney, sanitizeDecimalInput } from '../../helpers'
 
 const tipOptions = [
-  { id: 'tip-0', value: 0, label: 'Sin propina' },
-  { id: 'tip-10', value: 0.1, label: '10%' },
-  { id: 'tip-15', value: 0.15, label: '15%' },
-  { id: 'tip-20', value: 0.2, label: '20%' },
+  { value: 0, label: 'Sin', detail: 'propina' },
+  { value: 0.1, label: '10%' },
+  { value: 0.15, label: '15%' },
+  { value: 0.2, label: '20%' },
 ]
 
 type TipSelectorProps = {
   tip: number
   setTip: (tip: number) => void
+  /** Importe sobre el que se calcula la propina (subtotal menos descuento): muestra cuánto supone cada opción */
+  base?: number
 }
 
-export default function TipSelector({ tip, setTip }: TipSelectorProps) {
+export default function TipSelector({ tip, setTip, base }: TipSelectorProps) {
   const [customValue, setCustomValue] = useState('')
   const [isCustom, setIsCustom] = useState(false)
   const customId = useId()
@@ -25,30 +27,41 @@ export default function TipSelector({ tip, setTip }: TipSelectorProps) {
   }
 
   return (
-    <fieldset className="mb-stack-md">
-      <legend className="font-label-sm text-label-sm text-text-secondary mb-2 uppercase tracking-wider">Propina</legend>
-      <div className="grid grid-cols-4 gap-2">
+    <fieldset>
+      <legend className="eyebrow mb-2">Propina</legend>
+
+      {/* Control segmentado: una sola opción activa, sin saltos de tamaño al seleccionar */}
+      <div className="grid grid-cols-4 gap-1 rounded-xl border border-line bg-surface-sunken p-1">
         {tipOptions.map(opt => {
           const isSelected = opt.value === tip && !isCustom
+          // El importe es una ayuda visual: el total anunciado ya lo incluye
+          const detail = opt.detail ?? (base !== undefined ? formatCurrency(roundMoney(base * opt.value)) : null)
           return (
             <button
-              key={opt.id}
+              key={opt.value}
               type="button"
               onClick={() => selectOption(opt.value)}
               aria-pressed={isSelected}
-              className={`py-2 px-1 rounded-lg font-label-md text-label-sm leading-tight transition-all cursor-pointer ${
-                isSelected
-                  ? 'bg-primary-container text-on-primary-container scale-105 shadow-md'
-                  : 'border border-slate-700 text-text-primary hover:border-primary/50'
+              aria-label={opt.detail ? `${opt.label} ${opt.detail}` : opt.label}
+              className={`flex min-h-[3.25rem] flex-col items-center justify-center rounded-lg px-1 transition-colors ${
+                isSelected ? 'bg-brand text-brand-ink shadow-card' : 'text-ink hover:bg-surface-hover'
               }`}
             >
-              {opt.label}
+              <span className="text-sm font-bold">{opt.label}</span>
+              {detail && (
+                <span
+                  aria-hidden="true"
+                  className={`text-[11px] tabular-nums ${isSelected ? 'text-brand-ink/80' : 'text-ink-subtle'}`}
+                >
+                  {detail}
+                </span>
+              )}
             </button>
           )
         })}
       </div>
 
-      <div className="mt-2 flex gap-2">
+      <div className="relative mt-2">
         <label htmlFor={customId} className="sr-only">
           Propina personalizada (%)
         </label>
@@ -69,14 +82,15 @@ export default function TipSelector({ tip, setTip }: TipSelectorProps) {
             if (!isNaN(num)) setTip(Math.min(num, 100) / 100)
           }}
           onFocus={() => setIsCustom(true)}
-          placeholder="Otra %"
-          className={`flex-1 bg-surface-card border rounded-lg px-3 py-2 font-label-md text-label-md text-text-primary placeholder:text-text-secondary/50 focus:outline-none transition-all ${
-            isCustom ? 'border-primary/50 ring-1 ring-primary/30' : 'border-white/5'
-          }`}
+          placeholder="Otro porcentaje"
+          className={`field pr-9 ${isCustom && customValue ? 'border-brand' : ''}`}
         />
-        {isCustom && customValue && (
-          <span className="flex items-center font-label-md text-label-md text-primary">{formatPercent(tip)}</span>
-        )}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-ink-subtle"
+        >
+          %
+        </span>
       </div>
     </fieldset>
   )

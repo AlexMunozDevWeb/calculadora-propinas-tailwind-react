@@ -13,32 +13,50 @@ type HistoryModalProps = {
 /** Pedidos guardados, el más reciente primero. Cada uno se despliega para ver su ticket. */
 export default function HistoryModal({ isOpen, onClose }: HistoryModalProps) {
   const { history } = useOrderContext()
+  const dayTotal = history.reduce((sum, placed) => sum + placed.totals.total, 0)
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Historial de pedidos">
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title="Historial de pedidos"
+      subtitle={
+        history.length > 0
+          ? `${history.length} ${history.length === 1 ? 'pedido' : 'pedidos'} · ${formatCurrency(dayTotal)}`
+          : undefined
+      }
+    >
       {history.length === 0 ? (
-        <div className="flex flex-col items-center gap-2 py-8 text-text-secondary">
-          <Icon name="receipt_long" className="text-4xl text-text-secondary/30" />
-          <p className="font-label-md text-label-md">Todavía no hay pedidos guardados</p>
+        <div className="flex flex-col items-center px-6 py-10 text-center">
+          <span className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-surface-raised text-ink-subtle">
+            <Icon name="receipt_long" className="text-[32px]" />
+          </span>
+          <p className="text-base font-semibold text-ink">Todavía no hay pedidos guardados</p>
+          <p className="mt-1 text-sm text-ink-muted">Los pedidos que guardes aparecerán aquí con su ticket.</p>
         </div>
       ) : (
         <>
-          <ul className="space-y-2 max-h-[60vh] overflow-y-auto custom-scrollbar pr-1">
+          <ul className="space-y-2">
             {history.map(placed => (
               <li key={placed.id}>
-                <details className="group rounded-xl border border-white/5 bg-surface-container-low">
-                  <summary className="flex items-center gap-3 px-3 py-2.5 cursor-pointer list-none [&::-webkit-details-marker]:hidden font-label-md text-label-md text-text-primary">
-                    <Icon
-                      name="expand_more"
-                      className="text-base text-text-secondary transition-transform group-open:rotate-180"
-                    />
-                    <span className="flex-1">
-                      {placed.table.name}
-                      <span className="block font-label-sm text-label-sm text-text-secondary">
+                <details className="group rounded-xl border border-line bg-surface-raised open:border-line-strong">
+                  <summary className="flex cursor-pointer list-none items-center gap-3 rounded-xl px-3 py-3 hover:bg-surface-hover [&::-webkit-details-marker]:hidden">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                      <Icon name="table_restaurant" className="text-[20px]" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-semibold text-ink">{placed.table.name}</span>
+                      <span className="block text-xs text-ink-subtle">
                         {formatDateTime(placed.placedAt)} · {placed.totals.totalItems} art.
                       </span>
                     </span>
-                    <span className="text-primary">{formatCurrency(placed.totals.total)}</span>
+                    <span className="text-sm font-bold tabular-nums text-ink">
+                      {formatCurrency(placed.totals.total)}
+                    </span>
+                    <Icon
+                      name="expand_more"
+                      className="text-[20px] text-ink-subtle transition-transform group-open:rotate-180"
+                    />
                   </summary>
                   <div className="px-3 pb-3">
                     <OrderTicket
@@ -55,7 +73,7 @@ export default function HistoryModal({ isOpen, onClose }: HistoryModalProps) {
               </li>
             ))}
           </ul>
-          <p className="mt-3 font-label-sm text-label-sm text-text-secondary">
+          <p className="mt-4 text-center text-xs text-ink-subtle">
             Se guardan los últimos {MAX_HISTORY} pedidos en este navegador.
           </p>
         </>

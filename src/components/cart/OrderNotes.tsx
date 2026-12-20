@@ -5,25 +5,30 @@ type OrderNotesProps = {
   onChange: (notes: string) => void
 }
 
+const MAX_LENGTH = 200
+
 export default function OrderNotes({ notes, onChange }: OrderNotesProps) {
   const id = useId()
+  const hintId = useId()
 
   return (
-    <div className="mb-stack-md">
-      <label
-        htmlFor={id}
-        className="block font-label-sm text-label-sm text-text-secondary mb-2 uppercase tracking-wider"
-      >
-        Notas del Pedido
+    <div>
+      <label htmlFor={id} className="sr-only">
+        Notas del pedido
       </label>
       <textarea
         id={id}
         value={notes}
         onChange={e => onChange(e.target.value)}
-        placeholder="Ej: Sin cebolla, bien cocido..."
-        rows={2}
-        className="w-full bg-surface-card border border-white/5 rounded-xl px-3 py-2 font-body-md text-body-md text-text-primary placeholder:text-text-secondary/50 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all resize-none"
+        aria-describedby={hintId}
+        maxLength={MAX_LENGTH}
+        placeholder="Ej. sin cebolla, carne al punto…"
+        rows={3}
+        className="field resize-none"
       />
+      <p id={hintId} className="mt-1 text-right text-xs tabular-nums text-ink-subtle">
+        {notes.length}/{MAX_LENGTH}
+      </p>
     </div>
   )
 }
