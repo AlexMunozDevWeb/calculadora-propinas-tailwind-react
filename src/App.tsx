@@ -13,6 +13,9 @@ import CartHeader from "./components/cart/CartHeader"
 import TableSelector from "./components/cart/TableSelector"
 import OrderPanel from "./components/cart/OrderPanel"
 import SplitBillModal from "./components/cart/SplitBillModal"
+import Icon from "./components/ui/Icon"
+
+const ORDER_SHEET_ID = 'order-sheet'
 
 function App() {
   const { table, setTable, addItem, placeOrder, totalItems, total } = useOrderContext()
@@ -89,7 +92,7 @@ function App() {
           </div>
           {filteredItems.length === 0 && (
             <div className="text-center py-12">
-              <span className="material-symbols-outlined text-5xl text-text-secondary/20 block mb-2">search_off</span>
+              <Icon name="search_off" className="text-5xl text-text-secondary/20 block mb-2" />
               <p className="text-text-secondary">No se encontraron artículos</p>
             </div>
           )}
@@ -99,29 +102,41 @@ function App() {
       {!isDesktop && (
         <>
           {/* Mobile: bottom sheet del pedido */}
-          <div className={`bg-surface-container-high fixed bottom-0 left-0 w-full z-40 transition-transform duration-300 ${showOrderSheet ? 'translate-y-0' : 'translate-y-[calc(100%-100px)]'}`}>
+          <section
+            aria-label="Pedido"
+            className={`bg-surface-container-high fixed bottom-0 left-0 w-full z-40 transition-transform duration-300 ${showOrderSheet ? 'translate-y-0' : 'translate-y-[calc(100%-100px)]'}`}
+          >
             <div className="border-t border-white/5 rounded-t-xl shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
               <CartHeader
                 title="Menú"
                 tableLabel={table.name}
                 itemCount={totalItems}
+                expanded={showOrderSheet}
+                controlsId={ORDER_SHEET_ID}
                 onClick={() => setShowOrderSheet(!showOrderSheet)}
               />
             </div>
-            <div className="px-4 pb-4 max-h-[60vh] overflow-y-auto no-scrollbar">
+            {/* Plegado, el contenido queda fuera de pantalla: "invisible" lo saca del orden de tabulación y del lector de pantalla */}
+            <div
+              id={ORDER_SHEET_ID}
+              className={`px-4 pb-4 max-h-[60vh] overflow-y-auto no-scrollbar transition-[visibility] duration-0 ${showOrderSheet ? 'visible delay-0' : 'invisible delay-300'}`}
+            >
               {orderPanel}
             </div>
-          </div>
+          </section>
 
           {/* Mobile: botón fijo */}
           {!showOrderSheet && (
             <div className="fixed bottom-0 left-0 w-full z-50 bg-surface-container/90 backdrop-blur-md border-t border-white/5 shadow-[0_-10px_20px_rgba(0,0,0,0.3)]">
               <div className="flex justify-around items-center px-4 py-3">
                 <button
+                  type="button"
+                  aria-expanded={false}
+                  aria-controls={ORDER_SHEET_ID}
                   className="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-6 py-2 transition-all cursor-pointer"
                   onClick={() => setShowOrderSheet(true)}
                 >
-                  <span className="material-symbols-outlined">restaurant_menu</span>
+                  <Icon name="restaurant_menu" />
                   <span className="font-label-sm text-label-sm">Menú</span>
                 </button>
               </div>

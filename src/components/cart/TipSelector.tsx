@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useId, useState } from "react"
 import { formatPercent, parseDecimal, sanitizeDecimalInput } from "../../helpers"
 
 const tipOptions = [
@@ -16,6 +16,7 @@ type TipSelectorProps = {
 export default function TipSelector({ tip, setTip }: TipSelectorProps) {
   const [customValue, setCustomValue] = useState('')
   const [isCustom, setIsCustom] = useState(false)
+  const customId = useId()
 
   const selectOption = (value: number) => {
     setIsCustom(false)
@@ -24,26 +25,33 @@ export default function TipSelector({ tip, setTip }: TipSelectorProps) {
   }
 
   return (
-    <div className="mb-stack-md">
-      <p className="font-label-sm text-label-sm text-text-secondary mb-2 uppercase tracking-wider">Propina</p>
+    <fieldset className="mb-stack-md">
+      <legend className="font-label-sm text-label-sm text-text-secondary mb-2 uppercase tracking-wider">Propina</legend>
       <div className="grid grid-cols-3 gap-2">
-        {tipOptions.map(opt => (
-          <button
-            key={opt.id}
-            onClick={() => selectOption(opt.value)}
-            className={`py-2 rounded-lg font-label-md transition-all cursor-pointer ${
-              opt.value === tip && !isCustom
-                ? 'bg-primary-container text-on-primary-container scale-105 shadow-md'
-                : 'border border-slate-700 text-text-primary hover:border-primary/50'
-            }`}
-          >
-            {opt.label}
-          </button>
-        ))}
+        {tipOptions.map(opt => {
+          const isSelected = opt.value === tip && !isCustom
+          return (
+            <button
+              key={opt.id}
+              type="button"
+              onClick={() => selectOption(opt.value)}
+              aria-pressed={isSelected}
+              className={`py-2 rounded-lg font-label-md transition-all cursor-pointer ${
+                isSelected
+                  ? 'bg-primary-container text-on-primary-container scale-105 shadow-md'
+                  : 'border border-slate-700 text-text-primary hover:border-primary/50'
+              }`}
+            >
+              {opt.label}
+            </button>
+          )
+        })}
       </div>
 
       <div className="mt-2 flex gap-2">
+        <label htmlFor={customId} className="sr-only">Propina personalizada (%)</label>
         <input
+          id={customId}
           type="text"
           inputMode="decimal"
           value={isCustom ? customValue : ''}
@@ -70,6 +78,6 @@ export default function TipSelector({ tip, setTip }: TipSelectorProps) {
           </span>
         )}
       </div>
-    </div>
+    </fieldset>
   )
 }

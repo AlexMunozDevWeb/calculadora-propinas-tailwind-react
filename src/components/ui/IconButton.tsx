@@ -1,10 +1,13 @@
+import Icon from "./Icon"
+
 type IconButtonProps = {
   icon: string
+  /** Nombre accesible del botón: obligatorio porque el botón no tiene texto visible. */
+  label: string
   onClick?: () => void
   variant?: 'primary' | 'danger' | 'ghost'
   size?: 'sm' | 'md'
   disabled?: boolean
-  label?: string
 }
 
 const iconVariants = {
@@ -18,19 +21,21 @@ const iconSizes = {
   md: 'w-9 h-9',
 }
 
-export default function IconButton({ icon, onClick, variant = 'ghost', size = 'sm', disabled, label }: IconButtonProps) {
+export default function IconButton({ icon, label, onClick, variant = 'ghost', size = 'sm', disabled }: IconButtonProps) {
   return (
     <button
+      type="button"
       onClick={onClick}
       disabled={disabled}
       aria-label={label}
+      title={label}
       className={`
         rounded-lg flex items-center justify-center transition-all cursor-pointer
         disabled:opacity-50 disabled:cursor-not-allowed
         ${iconVariants[variant]} ${iconSizes[size]}
       `}
     >
-      <span className="material-symbols-outlined text-base">{icon}</span>
+      <Icon name={icon} className="text-base" />
     </button>
   )
 }

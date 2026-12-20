@@ -1,13 +1,9 @@
-import { ReactNode } from "react"
+import type { ButtonHTMLAttributes } from "react"
 
-type ButtonProps = {
-  children: ReactNode
-  onClick?: () => void
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger'
   size?: 'sm' | 'md' | 'lg'
-  disabled?: boolean
   fullWidth?: boolean
-  className?: string
 }
 
 const variants = {
@@ -23,11 +19,12 @@ const sizes = {
   lg: 'px-6 py-4 text-headline-sm',
 }
 
-export default function Button({ children, onClick, variant = 'secondary', size = 'md', disabled, fullWidth, className = '' }: ButtonProps) {
+/** Botón base. Acepta cualquier atributo de <button> (aria-label, aria-pressed, type...). */
+export default function Button({ children, variant = 'secondary', size = 'md', fullWidth, className = '', type = 'button', ...rest }: ButtonProps) {
   return (
     <button
-      onClick={onClick}
-      disabled={disabled}
+      type={type}
+      {...rest}
       className={`
         rounded-xl font-label-md transition-all cursor-pointer
         disabled:opacity-50 disabled:cursor-not-allowed

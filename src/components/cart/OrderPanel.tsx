@@ -6,6 +6,7 @@ import DiscountInput from "./DiscountInput"
 import OrderNotes from "./OrderNotes"
 import OrderSummary from "./OrderSummary"
 import Button from "../ui/Button"
+import Icon from "../ui/Icon"
 
 type OrderPanelProps = {
   onPlaceOrder: () => void
@@ -21,18 +22,20 @@ export default function OrderPanel({ onPlaceOrder, onSplitBill }: OrderPanelProp
 
   return (
     <>
-      <div className="space-y-2 max-h-[200px] overflow-y-auto no-scrollbar mb-stack-md">
+      <div className="max-h-[200px] overflow-y-auto no-scrollbar mb-stack-md">
         {order.length === 0 ? (
           <CartEmpty />
         ) : (
-          order.map(item => (
-            <CartItem
-              key={item.id}
-              item={item}
-              onUpdateQuantity={updateQuantity}
-              onRemove={removeItem}
-            />
-          ))
+          <ul className="space-y-2" aria-label="Artículos del pedido">
+            {order.map(item => (
+              <CartItem
+                key={item.id}
+                item={item}
+                onUpdateQuantity={updateQuantity}
+                onRemove={removeItem}
+              />
+            ))}
+          </ul>
         )}
       </div>
 
@@ -43,7 +46,7 @@ export default function OrderPanel({ onPlaceOrder, onSplitBill }: OrderPanelProp
           <OrderNotes notes={orderNotes} onChange={setOrderNotes} />
           <OrderSummary onPlaceOrder={onPlaceOrder} />
           <Button variant="secondary" fullWidth onClick={onSplitBill}>
-            <span className="material-symbols-outlined text-base">group</span>
+            <Icon name="group" className="text-base" />
             Dividir Cuenta
           </Button>
         </>

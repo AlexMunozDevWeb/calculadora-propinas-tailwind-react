@@ -1,13 +1,18 @@
+import { useId } from "react"
+
 type OrderNotesProps = {
   notes: string
   onChange: (notes: string) => void
 }
 
 export default function OrderNotes({ notes, onChange }: OrderNotesProps) {
+  const id = useId()
+
   return (
     <div className="mb-stack-md">
-      <p className="font-label-sm text-label-sm text-text-secondary mb-2 uppercase tracking-wider">Notas del Pedido</p>
+      <label htmlFor={id} className="block font-label-sm text-label-sm text-text-secondary mb-2 uppercase tracking-wider">Notas del Pedido</label>
       <textarea
+        id={id}
         value={notes}
         onChange={e => onChange(e.target.value)}
         placeholder="Ej: Sin cebolla, bien cocido..."
