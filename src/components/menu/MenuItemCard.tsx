@@ -1,6 +1,6 @@
-import { MenuItem } from "../../types"
-import { formatCurrency } from "../../helpers"
-import Icon from "../ui/Icon"
+import { MenuItem } from '../../types'
+import { formatCurrency } from '../../helpers'
+import Icon from '../ui/Icon'
 
 type MenuItemCardProps = {
   item: MenuItem

@@ -13,7 +13,9 @@ function Harness({ onClose = () => {} }: { onClose?: () => void }) {
   }
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)}>Abrir</button>
+      <button type="button" onClick={() => setOpen(true)}>
+        Abrir
+      </button>
       <Modal isOpen={open} onClose={close} title="Dividir Cuenta">
         <button type="button">Primero</button>
         <button type="button">Último</button>

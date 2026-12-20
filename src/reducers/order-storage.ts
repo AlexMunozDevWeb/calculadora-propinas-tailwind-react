@@ -1,6 +1,6 @@
-import { STORAGE_KEY } from "../config"
-import { tables } from "../data/db"
-import { initialOrderState, type OrderState } from "./order-reducer"
+import { STORAGE_KEY } from '../config'
+import { tables } from '../data/db'
+import { initialOrderState, type OrderState } from './order-reducer'
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
 

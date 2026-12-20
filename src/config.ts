@@ -7,7 +7,7 @@ export const LOCALE = 'es-ES'
 export const CURRENCY = { code: 'EUR', symbol: '€' } as const
 
 /** IVA de hostelería en España (10 %). Los precios del menú ya lo incluyen. */
-export const VAT_RATE = 0.10
+export const VAT_RATE = 0.1
 
 /** Mesa seleccionada al abrir la app por primera vez */
 export const DEFAULT_TABLE_ID = 4

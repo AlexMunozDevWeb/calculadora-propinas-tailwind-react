@@ -1,22 +1,22 @@
-import { useState, useMemo, useEffect } from "react"
-import { useOrderContext } from "./context/OrderContext"
-import useMediaQuery from "./hooks/useMediaQuery"
-import { menuItems } from "./data/db"
-import { formatCurrency, normalizeText } from "./helpers"
-import type { MenuItem } from "./types"
+import { useState, useMemo, useEffect } from 'react'
+import { useOrderContext } from './context/OrderContext'
+import useMediaQuery from './hooks/useMediaQuery'
+import { menuItems } from './data/db'
+import { formatCurrency, normalizeText } from './helpers'
+import type { MenuItem } from './types'
 
-import MenuItemCard from "./components/menu/MenuItemCard"
-import CategoryFilter from "./components/menu/CategoryFilter"
-import SearchBar from "./components/menu/SearchBar"
+import MenuItemCard from './components/menu/MenuItemCard'
+import CategoryFilter from './components/menu/CategoryFilter'
+import SearchBar from './components/menu/SearchBar'
 
-import CartHeader from "./components/cart/CartHeader"
-import TableSelector from "./components/cart/TableSelector"
-import OrderPanel from "./components/cart/OrderPanel"
-import SplitBillModal from "./components/cart/SplitBillModal"
-import ConfirmOrderModal from "./components/cart/ConfirmOrderModal"
-import HistoryModal from "./components/cart/HistoryModal"
-import Icon from "./components/ui/Icon"
-import Toast from "./components/ui/Toast"
+import CartHeader from './components/cart/CartHeader'
+import TableSelector from './components/cart/TableSelector'
+import OrderPanel from './components/cart/OrderPanel'
+import SplitBillModal from './components/cart/SplitBillModal'
+import ConfirmOrderModal from './components/cart/ConfirmOrderModal'
+import HistoryModal from './components/cart/HistoryModal'
+import Icon from './components/ui/Icon'
+import Toast from './components/ui/Toast'
 
 const ORDER_SHEET_ID = 'order-sheet'
 const TOAST_MS = 2500
@@ -24,9 +24,7 @@ const TOAST_MS = 2500
 type ToastState = { id: number; message: string } | null
 
 function App() {
-  const {
-    table, setTable, addItem, placeOrder, totalItems, total, history, itemCountsByTable,
-  } = useOrderContext()
+  const { table, setTable, addItem, placeOrder, totalItems, total, history, itemCountsByTable } = useOrderContext()
 
   // Mismo punto de corte que el prefijo md: de Tailwind (768px)
   const isDesktop = useMediaQuery('(min-width: 768px)')
@@ -70,15 +68,15 @@ function App() {
     notify(message)
   }
 
-  const orderPanel = (
-    <OrderPanel onPlaceOrder={() => setShowConfirm(true)} onSplitBill={() => setShowSplitBill(true)} />
-  )
+  const orderPanel = <OrderPanel onPlaceOrder={() => setShowConfirm(true)} onSplitBill={() => setShowSplitBill(true)} />
 
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-50 h-header border-b border-white/5 bg-surface/80 backdrop-blur-xl shadow-sm">
         <div className="flex justify-between items-center gap-3 w-full h-full px-4 md:px-margin-desktop mx-auto max-w-container-max">
-          <span className="font-headline-lg-mobile text-title-lg sm:text-headline-lg-mobile font-extrabold text-primary tracking-tight whitespace-nowrap">LuxeDine POS</span>
+          <span className="font-headline-lg-mobile text-title-lg sm:text-headline-lg-mobile font-extrabold text-primary tracking-tight whitespace-nowrap">
+            LuxeDine POS
+          </span>
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -101,7 +99,9 @@ function App() {
           <aside className="w-1/3 border-l border-white/5 bg-surface-container-low p-6 sticky top-header h-[calc(100vh-theme(spacing.header))] overflow-y-auto custom-scrollbar">
             <div className="flex justify-between items-center mb-stack-md">
               <h2 className="font-title-lg text-title-lg text-text-primary">Resumen de Orden</h2>
-              <span className="font-label-sm text-label-sm text-text-secondary bg-surface-hover px-2 py-1 rounded-full">{table.name}</span>
+              <span className="font-label-sm text-label-sm text-text-secondary bg-surface-hover px-2 py-1 rounded-full">
+                {table.name}
+              </span>
             </div>
             {orderPanel}
           </aside>

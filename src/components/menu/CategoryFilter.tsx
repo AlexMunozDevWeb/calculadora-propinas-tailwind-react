@@ -1,5 +1,5 @@
-import { categories } from "../../data/db"
-import Icon from "../ui/Icon"
+import { categories } from '../../data/db'
+import Icon from '../ui/Icon'
 
 type CategoryFilterProps = {
   selected: number | null

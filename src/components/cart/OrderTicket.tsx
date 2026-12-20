@@ -1,6 +1,6 @@
-import type { OrderTotals, TableOrder } from "../../types"
-import { formatCurrency, formatDateTime, formatPercent } from "../../helpers"
-import { VAT_RATE } from "../../config"
+import type { OrderTotals, TableOrder } from '../../types'
+import { formatCurrency, formatDateTime, formatPercent } from '../../helpers'
+import { VAT_RATE } from '../../config'
 
 type OrderTicketProps = TableOrder & {
   tableName: string
@@ -9,7 +9,15 @@ type OrderTicketProps = TableOrder & {
 }
 
 /** Desglose del pedido tipo ticket: se usa al confirmar y en el historial. */
-export default function OrderTicket({ tableName, order, tip, discount, orderNotes, totals, placedAt }: OrderTicketProps) {
+export default function OrderTicket({
+  tableName,
+  order,
+  tip,
+  discount,
+  orderNotes,
+  totals,
+  placedAt,
+}: OrderTicketProps) {
   return (
     <div className="bg-surface-card rounded-xl p-4 border border-white/5 font-label-md text-label-md text-text-primary">
       <div className="flex justify-between text-text-secondary font-label-sm text-label-sm mb-3">
@@ -20,7 +28,11 @@ export default function OrderTicket({ tableName, order, tip, discount, orderNote
       <table className="w-full mb-3">
         <caption className="sr-only">Artículos del pedido</caption>
         <thead className="sr-only">
-          <tr><th scope="col">Cantidad</th><th scope="col">Artículo</th><th scope="col">Importe</th></tr>
+          <tr>
+            <th scope="col">Cantidad</th>
+            <th scope="col">Artículo</th>
+            <th scope="col">Importe</th>
+          </tr>
         </thead>
         <tbody>
           {order.map(item => (

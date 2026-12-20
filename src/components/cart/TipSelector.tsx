@@ -1,11 +1,11 @@
-import { useId, useState } from "react"
-import { formatPercent, parseDecimal, sanitizeDecimalInput } from "../../helpers"
+import { useId, useState } from 'react'
+import { formatPercent, parseDecimal, sanitizeDecimalInput } from '../../helpers'
 
 const tipOptions = [
   { id: 'tip-0', value: 0, label: 'Sin propina' },
-  { id: 'tip-10', value: 0.10, label: '10%' },
+  { id: 'tip-10', value: 0.1, label: '10%' },
   { id: 'tip-15', value: 0.15, label: '15%' },
-  { id: 'tip-20', value: 0.20, label: '20%' },
+  { id: 'tip-20', value: 0.2, label: '20%' },
 ]
 
 type TipSelectorProps = {
@@ -49,7 +49,9 @@ export default function TipSelector({ tip, setTip }: TipSelectorProps) {
       </div>
 
       <div className="mt-2 flex gap-2">
-        <label htmlFor={customId} className="sr-only">Propina personalizada (%)</label>
+        <label htmlFor={customId} className="sr-only">
+          Propina personalizada (%)
+        </label>
         <input
           id={customId}
           type="text"
@@ -73,9 +75,7 @@ export default function TipSelector({ tip, setTip }: TipSelectorProps) {
           }`}
         />
         {isCustom && customValue && (
-          <span className="flex items-center font-label-md text-label-md text-primary">
-            {formatPercent(tip)}
-          </span>
+          <span className="flex items-center font-label-md text-label-md text-primary">{formatPercent(tip)}</span>
         )}
       </div>
     </fieldset>

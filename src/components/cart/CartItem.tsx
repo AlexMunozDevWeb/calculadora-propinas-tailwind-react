@@ -1,6 +1,6 @@
-import { OrderItem } from "../../types"
-import { formatCurrency } from "../../helpers"
-import IconButton from "../ui/IconButton"
+import { OrderItem } from '../../types'
+import { formatCurrency } from '../../helpers'
+import IconButton from '../ui/IconButton'
 
 type CartItemProps = {
   item: OrderItem
@@ -21,18 +21,32 @@ export default function CartItem({ item, onUpdateQuantity, onRemove }: CartItemP
       </div>
 
       <div className="flex items-center gap-1">
-        <IconButton icon="remove" label={`Quitar una unidad de ${item.name}`} onClick={() => onUpdateQuantity(item.id, -1)} />
+        <IconButton
+          icon="remove"
+          label={`Quitar una unidad de ${item.name}`}
+          onClick={() => onUpdateQuantity(item.id, -1)}
+        />
         <span className="font-label-md text-label-md text-text-primary w-6 text-center">
-          <span className="sr-only">Cantidad: </span>{item.quantity}
+          <span className="sr-only">Cantidad: </span>
+          {item.quantity}
         </span>
-        <IconButton icon="add" label={`Añadir una unidad de ${item.name}`} onClick={() => onUpdateQuantity(item.id, 1)} />
+        <IconButton
+          icon="add"
+          label={`Añadir una unidad de ${item.name}`}
+          onClick={() => onUpdateQuantity(item.id, 1)}
+        />
       </div>
 
       <span className="font-label-md text-label-md text-primary min-w-[60px] text-right">
         {formatCurrency(item.price * item.quantity)}
       </span>
 
-      <IconButton icon="delete" variant="danger" label={`Eliminar ${item.name} del pedido`} onClick={() => onRemove(item.id)} />
+      <IconButton
+        icon="delete"
+        variant="danger"
+        label={`Eliminar ${item.name} del pedido`}
+        onClick={() => onRemove(item.id)}
+      />
     </li>
   )
 }

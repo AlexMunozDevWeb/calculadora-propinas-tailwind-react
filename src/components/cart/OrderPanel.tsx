@@ -1,12 +1,12 @@
-import { useOrderContext } from "../../context/OrderContext"
-import CartEmpty from "./CartEmpty"
-import CartItem from "./CartItem"
-import TipSelector from "./TipSelector"
-import DiscountInput from "./DiscountInput"
-import OrderNotes from "./OrderNotes"
-import OrderSummary from "./OrderSummary"
-import Button from "../ui/Button"
-import Icon from "../ui/Icon"
+import { useOrderContext } from '../../context/OrderContext'
+import CartEmpty from './CartEmpty'
+import CartItem from './CartItem'
+import TipSelector from './TipSelector'
+import DiscountInput from './DiscountInput'
+import OrderNotes from './OrderNotes'
+import OrderSummary from './OrderSummary'
+import Button from '../ui/Button'
+import Icon from '../ui/Icon'
 
 type OrderPanelProps = {
   onPlaceOrder: () => void
@@ -15,10 +15,8 @@ type OrderPanelProps = {
 
 /** Contenido del pedido (artículos, propina, descuento, notas y resumen). Se monta una sola vez: en el aside o en el bottom sheet. */
 export default function OrderPanel({ onPlaceOrder, onSplitBill }: OrderPanelProps) {
-  const {
-    order, tip, setTip, discount, setDiscount,
-    orderNotes, setOrderNotes, updateQuantity, removeItem,
-  } = useOrderContext()
+  const { order, tip, setTip, discount, setDiscount, orderNotes, setOrderNotes, updateQuantity, removeItem } =
+    useOrderContext()
 
   return (
     <>
@@ -28,12 +26,7 @@ export default function OrderPanel({ onPlaceOrder, onSplitBill }: OrderPanelProp
         ) : (
           <ul className="space-y-2" aria-label="Artículos del pedido">
             {order.map(item => (
-              <CartItem
-                key={item.id}
-                item={item}
-                onUpdateQuantity={updateQuantity}
-                onRemove={removeItem}
-              />
+              <CartItem key={item.id} item={item} onUpdateQuantity={updateQuantity} onRemove={removeItem} />
             ))}
           </ul>
         )}

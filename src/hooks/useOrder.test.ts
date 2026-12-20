@@ -221,7 +221,11 @@ describe('useOrder: persistencia en localStorage', () => {
   })
 
   it('si lo guardado está corrupto o no encaja, empieza de cero sin romperse', () => {
-    for (const raw of ['{no es json', JSON.stringify({ tableId: 999, orders: {}, history: [] }), JSON.stringify([1, 2])]) {
+    for (const raw of [
+      '{no es json',
+      JSON.stringify({ tableId: 999, orders: {}, history: [] }),
+      JSON.stringify([1, 2]),
+    ]) {
       localStorage.setItem(STORAGE_KEY, raw)
       const { result, unmount } = renderHook(() => useOrder())
       expect(result.current.table.name).toBe('Mesa 4')

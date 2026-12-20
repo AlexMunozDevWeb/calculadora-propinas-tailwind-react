@@ -1,5 +1,5 @@
-import { ReactNode, useEffect, useId, useRef } from "react"
-import Icon from "./Icon"
+import { ReactNode, useEffect, useId, useRef } from 'react'
+import Icon from './Icon'
 
 type ModalProps = {
   isOpen: boolean
@@ -8,7 +8,8 @@ type ModalProps = {
   children: ReactNode
 }
 
-const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+const FOCUSABLE =
+  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
 export default function Modal({ isOpen, onClose, title, children }: ModalProps) {
   const titleId = useId()
@@ -16,14 +17,16 @@ export default function Modal({ isOpen, onClose, title, children }: ModalProps) 
 
   // Ref para usar siempre el onClose más reciente sin reiniciar el efecto en cada render
   const onCloseRef = useRef(onClose)
-  useEffect(() => { onCloseRef.current = onClose }, [onClose])
+  useEffect(() => {
+    onCloseRef.current = onClose
+  }, [onClose])
 
   useEffect(() => {
     if (!isOpen) return
 
     const dialog = dialogRef.current
     const previouslyFocused = document.activeElement as HTMLElement | null
-    const getFocusable = () => dialog ? Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE)) : []
+    const getFocusable = () => (dialog ? Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE)) : [])
 
     // Al abrir: foco dentro del diálogo y sin scroll en el fondo
     getFocusable()[0]?.focus()
@@ -81,7 +84,9 @@ export default function Modal({ isOpen, onClose, title, children }: ModalProps) 
         className="relative bg-surface-container-high rounded-2xl shadow-2xl w-full max-w-md border border-white/5 overflow-hidden"
       >
         <div className="flex items-center justify-between p-4 border-b border-white/5">
-          <h2 id={titleId} className="font-title-lg text-title-lg text-text-primary">{title}</h2>
+          <h2 id={titleId} className="font-title-lg text-title-lg text-text-primary">
+            {title}
+          </h2>
           <button
             type="button"
             onClick={onClose}
@@ -91,9 +96,7 @@ export default function Modal({ isOpen, onClose, title, children }: ModalProps) 
             <Icon name="close" className="text-lg" />
           </button>
         </div>
-        <div className="p-4">
-          {children}
-        </div>
+        <div className="p-4">{children}</div>
       </div>
     </div>
   )

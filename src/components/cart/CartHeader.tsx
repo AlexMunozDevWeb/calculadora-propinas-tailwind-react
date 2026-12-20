@@ -1,4 +1,4 @@
-import Icon from "../ui/Icon"
+import Icon from '../ui/Icon'
 
 type CartHeaderProps = {
   title: string

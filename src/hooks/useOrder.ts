@@ -1,9 +1,13 @@
-import { useReducer, useCallback, useEffect, useMemo } from "react"
-import type { MenuItem, Discount, Table } from "../types"
+import { useReducer, useCallback, useEffect, useMemo } from 'react'
+import type { MenuItem, Discount, Table } from '../types'
 import {
-  orderReducer, calculateTotals, getTableOrder, getItemCountsByTable, findTable,
-} from "../reducers/order-reducer"
-import { loadOrderState, saveOrderState } from "../reducers/order-storage"
+  orderReducer,
+  calculateTotals,
+  getTableOrder,
+  getItemCountsByTable,
+  findTable,
+} from '../reducers/order-reducer'
+import { loadOrderState, saveOrderState } from '../reducers/order-storage'
 
 function createId() {
   return globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`
@@ -23,7 +27,10 @@ export default function useOrder() {
 
   const addItem = useCallback((item: MenuItem) => dispatch({ type: 'add-item', item }), [])
   const removeItem = useCallback((id: MenuItem['id']) => dispatch({ type: 'remove-item', id }), [])
-  const updateQuantity = useCallback((id: MenuItem['id'], delta: number) => dispatch({ type: 'update-quantity', id, delta }), [])
+  const updateQuantity = useCallback(
+    (id: MenuItem['id'], delta: number) => dispatch({ type: 'update-quantity', id, delta }),
+    [],
+  )
   const setTip = useCallback((tip: number) => dispatch({ type: 'set-tip', tip }), [])
   const setDiscount = useCallback((discount: Discount | null) => dispatch({ type: 'set-discount', discount }), [])
   const setTable = useCallback((table: Table) => dispatch({ type: 'set-table', tableId: table.id }), [])

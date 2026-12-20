@@ -97,7 +97,11 @@ describe('Accesibilidad: etiquetas y nombres', () => {
   it('los botones de un artículo dicen qué hacen y los iconos están ocultos', () => {
     const { container } = render(
       <ul>
-        <CartItem item={{ id: 1, name: 'Tiramisú', price: 35, categoryId: 3, quantity: 2 }} onUpdateQuantity={() => {}} onRemove={() => {}} />
+        <CartItem
+          item={{ id: 1, name: 'Tiramisú', price: 35, categoryId: 3, quantity: 2 }}
+          onUpdateQuantity={() => {}}
+          onRemove={() => {}}
+        />
       </ul>,
     )
     expect(screen.getByRole('button', { name: 'Añadir una unidad de Tiramisú' })).toBeTruthy()

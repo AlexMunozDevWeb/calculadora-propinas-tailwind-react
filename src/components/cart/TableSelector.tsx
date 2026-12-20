@@ -1,7 +1,7 @@
-import { KeyboardEvent, useEffect, useId, useRef, useState } from "react"
-import { tables } from "../../data/db"
-import type { Table } from "../../types"
-import Icon from "../ui/Icon"
+import { KeyboardEvent, useEffect, useId, useRef, useState } from 'react'
+import { tables } from '../../data/db'
+import type { Table } from '../../types'
+import Icon from '../ui/Icon'
 
 type TableSelectorProps = {
   selected: Table
@@ -67,7 +67,10 @@ export default function TableSelector({ selected, onSelect, itemCounts = {} }: T
       >
         <Icon name="table_restaurant" className="text-base text-primary" />
         <span className="flex-1 text-left">{selected.name}</span>
-        <Icon name="expand_more" className={`text-base text-text-secondary transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+        <Icon
+          name="expand_more"
+          className={`text-base text-text-secondary transition-transform ${isOpen ? 'rotate-180' : ''}`}
+        />
       </button>
 
       {isOpen && (

@@ -1,4 +1,4 @@
-import { useId } from "react"
+import { useId } from 'react'
 
 type OrderNotesProps = {
   notes: string
@@ -10,7 +10,12 @@ export default function OrderNotes({ notes, onChange }: OrderNotesProps) {
 
   return (
     <div className="mb-stack-md">
-      <label htmlFor={id} className="block font-label-sm text-label-sm text-text-secondary mb-2 uppercase tracking-wider">Notas del Pedido</label>
+      <label
+        htmlFor={id}
+        className="block font-label-sm text-label-sm text-text-secondary mb-2 uppercase tracking-wider"
+      >
+        Notas del Pedido
+      </label>
       <textarea
         id={id}
         value={notes}

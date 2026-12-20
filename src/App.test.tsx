@@ -14,7 +14,11 @@ function mockViewport(desktop: boolean) {
 }
 
 function renderApp() {
-  return render(<OrderProvider><App /></OrderProvider>)
+  return render(
+    <OrderProvider>
+      <App />
+    </OrderProvider>,
+  )
 }
 
 beforeEach(() => localStorage.clear())

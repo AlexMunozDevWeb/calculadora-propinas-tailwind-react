@@ -1,20 +1,35 @@
 <!doctype html>
 <html class="dark" lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Calculadora de propinas y TPV para restaurante: pedidos por mesa, descuentos, propina y división de cuenta."
+    />
+    <title>LuxeDine POS - Calculadora de Propinas</title>
 
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>LuxeDine POS - Calculadora de Propinas</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-    rel="stylesheet" />
-</head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!--
+      Material Symbols: solo los iconos que usa la app (icon_names, en orden alfabético).
+      Así la fuente pesa ~8 KB en vez de ~1,1 MB. Al usar un icono nuevo, añádelo aquí:
+      el test src/icons.test.ts avisa si falta alguno.
+      display=block evita que se vea el nombre del icono ("shopping_cart") mientras carga.
+    -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&icon_names=add,apps,cake,check,check_circle,close,coffee,delete,expand_more,group,local_bar,local_pizza,lunch_dining,receipt,receipt_long,remove,restaurant,search,search_off,shopping_cart,table_restaurant&display=block"
+      rel="stylesheet"
+    />
+  </head>
 
-<body class="antialiased min-h-screen flex flex-col text-on-background">
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
-</body>
-
+  <body class="antialiased min-h-screen flex flex-col text-on-background">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

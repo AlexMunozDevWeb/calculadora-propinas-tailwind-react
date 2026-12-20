@@ -1,5 +1,5 @@
-import { useState } from "react"
-import Icon from "../ui/Icon"
+import { useState } from 'react'
+import Icon from '../ui/Icon'
 
 type SearchBarProps = {
   onSearch: (query: string) => void

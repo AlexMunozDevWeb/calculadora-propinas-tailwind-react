@@ -1,141 +1,138 @@
-# Calculadora de Propinas
+# Calculadora de Propinas — LuxeDine POS
 
-Aplicación web POS (Point of Sale) para calcular propinas y gestionar órdenes en restaurante. Desarrollada con React, TypeScript y Tailwind CSS. Diseño visual generado con Google Stitch. https://calculadora-propinas-tailwind-react.netlify.app/  
+[![CI](https://github.com/AlexMunozDevWeb/calculadora-propinas-tailwind-react/actions/workflows/ci.yml/badge.svg)](https://github.com/AlexMunozDevWeb/calculadora-propinas-tailwind-react/actions/workflows/ci.yml)
 
-<img width="1000" height="594" alt="image" src="https://github.com/user-attachments/assets/a081115b-2c01-4545-89d1-f3524d79ea45" /> 
+Aplicación web tipo TPV (punto de venta) para tomar pedidos por mesa y calcular propina, descuento e IVA en un restaurante. Hecha con React, TypeScript y Tailwind CSS; diseño visual generado con Google Stitch.
+
+Demo: https://calculadora-propinas-tailwind-react.netlify.app/
+
+<img width="1000" height="594" alt="Captura de LuxeDine POS" src="https://github.com/user-attachments/assets/a081115b-2c01-4545-89d1-f3524d79ea45" />
 
 ## Características
 
-- **Dark mode** con paleta de colores emerald/esmeralda
-- **Menú interactivo** con 20 platos organizados en 5 categorías
-- **Búsqueda en tiempo real** de artículos del menú
-- **Filtro por categoría** (Pizzas, Carnes, Postres, Bebidas, Cafés)
-- **Controles de cantidad** (+/-) en cada item del carrito
-- **Selector de mesa** con 8 opciones (6 interiores + 2 terraza)
-- **Propina personalizable**: 4 opciones predefinidas + input libre
-- **Descuentos**: porcentaje o cantidad fija
-- **Notas del pedido** para indicaciones especiales
-- **Dividir cuenta** entre 2-20 personas
-- **Resumen detallado**: artículos, descuento, propina, total
-- **Moneda**: importes formateados en EUR (es-ES)
-- **Desktop**: Sidebar de resumen a la derecha (sticky)
-- **Mobile**: Bottom sheet colapsable que se abre al agregar items
-- Iconografía con Material Symbols
-- Tipografía Plus Jakarta Sans
-- Animaciones y transiciones en hover/focus
+**Pedidos**
+
+- Menú de 20 platos en 5 categorías, con búsqueda en tiempo real (ignora acentos) y filtro por categoría
+- Un pedido independiente por mesa (6 interiores + 2 terraza); el selector marca cuántos artículos lleva cada mesa
+- Controles de cantidad (+/−) y notas del pedido
+- Guardar pedido con confirmación: se muestra el ticket, la mesa se vacía y el ticket pasa al historial (últimos 50)
+- Todo se guarda en el navegador (`localStorage`): al recargar se conservan los pedidos abiertos, la mesa y el historial
+
+**Cálculos**
+
+- Propina: sin propina, 10, 15 o 20 %, o un porcentaje libre
+- Descuento en porcentaje o importe fijo, nunca mayor que el subtotal; la propina se calcula después del descuento
+- IVA incluido (10 %) como dato informativo; los precios del menú ya lo incluyen
+- Dividir la cuenta entre 2 y 20 personas, cuadrando los céntimos
+- Importes en euros con formato español; los campos numéricos aceptan coma decimal
+
+**Interfaz**
+
+- Escritorio: resumen del pedido en una columna lateral fija
+- Móvil: el pedido va en un panel inferior desplegable; al añadir un plato aparece un aviso y un contador
+- Accesible con teclado y lector de pantalla: diálogos con foco atrapado y Esc, botones con nombre accesible, avisos `aria-live`
+- Modo oscuro, tipografía Plus Jakarta Sans e iconos Material Symbols
 
 ## Tecnologías
 
-| Tecnología | Versión | Propósito |
-|---|---|---|
-| React | 18.2 | UI Library |
-| TypeScript | 5.2 | Type safety |
-| Vite | 5.2 | Build tool y dev server |
-| Tailwind CSS | 3.4 | Utility-first CSS |
-| SWC | 3.5 | Transpilación rápida (via Vite plugin) |
-| Material Symbols | - | Iconografía |
-| Google Stitch | - | Diseño UI/UX |
+| Tecnología       | Versión | Uso                                     |
+| ---------------- | ------- | --------------------------------------- |
+| React            | 18.3    | Interfaz (`useReducer` + Context)       |
+| TypeScript       | 5.9     | Tipado                                  |
+| Vite             | 8       | Servidor de desarrollo y build (SWC)    |
+| Tailwind CSS     | 3.4     | Estilos                                 |
+| Vitest           | 5       | Tests (jsdom + Testing Library)         |
+| ESLint           | 10      | Lint (flat config, typescript-eslint)   |
+| Prettier         | 3       | Formato de código                       |
+| GitHub Actions   | —       | CI: formato, lint, tests y build        |
+| Material Symbols | —       | Iconos (solo los que usa la app, ~8 KB) |
 
-## Requisitos previos
+## Requisitos
 
-- **Node.js** >= 18.0
-- **npm** >= 9.0
+- **Node.js** 22.12 o superior (lo exigen Vite 8 y Vitest 5)
+- **npm** 10 o superior
 
-## Instalación
+## Instalación y uso
 
 ```bash
-# Clonar el repositorio
-git clone https://github.com/AlexMunozDevWeb/calculadora-propinas-taildwin.git
-
-# Entrar al directorio
-cd calculadora-propinas-taildwin
-
-# Instalar dependencias
+git clone https://github.com/AlexMunozDevWeb/calculadora-propinas-tailwind-react.git
+cd calculadora-propinas-tailwind-react
 npm install
-```
-
-## Ejecución
-
-```bash
-# Iniciar el servidor de desarrollo
 npm run dev
 ```
 
-La app estará disponible en `http://localhost:5173`
+La app queda disponible en `http://localhost:5173`.
 
-## Variables de entorno
+## Scripts
 
-Solo necesarias para regenerar el diseño con Google Stitch (opcional):
+| Comando                | Qué hace                                       |
+| ---------------------- | ---------------------------------------------- |
+| `npm run dev`          | Servidor de desarrollo                         |
+| `npm run build`        | Comprueba tipos y genera la build en `dist/`   |
+| `npm run preview`      | Sirve la build de producción                   |
+| `npm test`             | Ejecuta los tests una vez                      |
+| `npm run test:watch`   | Tests en modo watch                            |
+| `npm run lint`         | ESLint (falla con cualquier aviso)             |
+| `npm run typecheck`    | Solo comprobación de tipos                     |
+| `npm run format`       | Formatea el código con Prettier                |
+| `npm run format:check` | Comprueba el formato sin cambiar nada (lo usa la CI) |
 
-| Variable | Descripción |
-|---|---|
-| `STITCH_API_KEY` | API key de Stitch MCP. Copia `.env.template` a `.env` |
+## Configuración
 
-## Otros comandos
+Los valores de negocio están en [`src/config.ts`](src/config.ts): idioma (`es-ES`), moneda (EUR), tipo de IVA, mesa inicial, tamaño del historial y clave de `localStorage`.
 
-```bash
-# Construir para producción
-npm run build
+Si cambias la forma de los datos guardados, sube la versión de `STORAGE_KEY` (`luxedine-pos:v1` → `v2`) para que no se lean datos antiguos incompatibles.
 
-# Vista previa de la build de producción
-npm run preview
+### Iconos
 
-# Ejecutar linter (ESLint)
-npm run lint
-```
+`index.html` solo descarga los iconos de Material Symbols que usa la app (parámetro `icon_names`, en orden alfabético). Si usas un icono nuevo, añádelo a esa lista; el test `src/icons.test.ts` falla si falta alguno.
 
 ## Estructura del proyecto
 
 ```
-calculadora-propinas-taildwin/
-├── index.html                    # Entry HTML con Google Fonts
-├── package.json                  # Dependencias y scripts
-├── tailwind.config.js            # Configuración de Tailwind
-├── postcss.config.js             # Plugins de PostCSS (Tailwind + Autoprefixer)
-├── vite.config.ts                # Configuración de Vite
-├── tsconfig.json                 # Configuración de TypeScript
-├── .eslintrc.cjs                 # Configuración de ESLint
-├── .env.template                 # Plantilla de variables de entorno
-├── opencode.json                 # Configuración MCP Stitch
-├── docs/
-│   ├── DOCUMENTACION-TECNICA.md  # Documentación técnica completa
-│   ├── stitch-commands.md        # Comandos CLI de Stitch MCP
-│   └── stitch-prompt.md          # Prompt usado para generar el diseño
+calculadora-propinas-tailwind-react/
+├── .github/workflows/ci.yml       # CI: formato, lint, tests y build
+├── index.html                     # HTML de entrada y fuentes
+├── public/favicon.svg
+├── eslint.config.js               # ESLint (flat config)
+├── .prettierrc.json               # Prettier
+├── tailwind.config.js             # Colores, tipografías y espaciados del diseño
+├── vite.config.ts                 # Vite + configuración de Vitest
+├── docs/                          # Documentación técnica y material de Stitch
+├── opencode.json, .env.template   # Diseño con Stitch (opcional, ver abajo)
 └── src/
-    ├── main.tsx                  # Entry point de React
-    ├── App.tsx                   # Componente raíz (layout responsive)
-    ├── index.css                 # Estilos base y Tailwind
-    ├── types/
-    │   └── index.ts              # Category, MenuItem, OrderItem, Discount, Table
+    ├── main.tsx                   # Punto de entrada (envuelve App en OrderProvider)
+    ├── App.tsx                    # Layout: menú + pedido (columna o panel inferior)
+    ├── config.ts                  # Moneda, IVA, mesa inicial, historial, storage
+    ├── types/                     # Tipos: MenuItem, TableOrder, PlacedOrder...
+    ├── data/db.ts                 # Menú, categorías y mesas
+    ├── helpers/                   # Formato de moneda/fechas, redondeo, parseo decimal
+    ├── reducers/
+    │   ├── order-reducer.ts       # Estado de pedidos por mesa, historial y totales
+    │   └── order-storage.ts       # Lectura/escritura validada en localStorage
     ├── hooks/
-    │   └── useOrder.ts           # Hook de gestión de orden
-    ├── helpers/
-    │   └── index.ts              # formatCurrency, formatPercent, calcDiscount
-    ├── data/
-    │   └── db.ts                 # Menú (20 ítems), categorías (5), mesas (8)
+    │   ├── useOrder.ts            # Reducer + persistencia + acciones
+    │   └── useMediaQuery.ts       # Escritorio vs. móvil
+    ├── context/                   # OrderContext y OrderProvider
     └── components/
-        ├── ui/                   # Componentes base reutilizables
-        │   ├── Button.tsx        # Botón con 4 variantes y 3 tamaños
-        │   ├── Badge.tsx         # Badge con 3 variantes
-        │   ├── IconButton.tsx    # Botón de ícono con 3 variantes
-        │   └── Modal.tsx         # Modal con overlay
-        ├── menu/                 # Sección del menú
-        │   ├── MenuItemCard.tsx  # Tarjeta de plato
-        │   ├── CategoryFilter.tsx # Filtro horizontal de categorías
-        │   └── SearchBar.tsx     # Búsqueda en tiempo real
-        └── cart/                 # Carrito / orden
-            ├── CartHeader.tsx    # Handle + título + badge de mesa
-            ├── CartEmpty.tsx     # Estado vacío del carrito
-            ├── CartItem.tsx      # Ítem con controles +/-
-            ├── TableSelector.tsx # Dropdown de selección de mesa
-            ├── TipSelector.tsx   # Propinas predefinidas + personalizada
-            ├── DiscountInput.tsx # Descuento porcentaje o fijo
-            ├── OrderNotes.tsx    # Notas del pedido
-            ├── OrderSummary.tsx  # Desglose de totales + botón guardar
-            └── SplitBillModal.tsx # Modal para dividir la cuenta
+        ├── ui/                    # Button, IconButton, Icon, Modal, Toast
+        ├── menu/                  # SearchBar, CategoryFilter, MenuItemCard
+        └── cart/                  # Panel del pedido, propina, descuento, ticket,
+                                   # confirmación, historial y división de cuenta
 ```
 
-## Extensión de VSCode recomendada
+Los tests están junto al código que prueban (`*.test.ts(x)`).
 
-- **Tailwind CSS IntelliSense** — Autocompletado y linting para clases de Tailwind
-  - [Instalar](https://marketplace.visualstudio.com/items?itemName=bradlc.vscode-tailwindcss)
+## Diseño con Google Stitch (opcional)
+
+El diseño visual se generó con Google Stitch a través de su servidor MCP. Solo hace falta para regenerarlo:
+
+1. Copia `.env.template` a `.env` y pon tu `STITCH_API_KEY`.
+2. `opencode.json` configura el servidor MCP de Stitch para opencode.
+3. En `docs/stitch-prompt.md` está el prompt usado y en `docs/stitch-commands.md` los comandos.
+
+## Extensiones recomendadas de VS Code
+
+- [Tailwind CSS IntelliSense](https://marketplace.visualstudio.com/items?itemName=bradlc.vscode-tailwindcss)
+- [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
+- [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)

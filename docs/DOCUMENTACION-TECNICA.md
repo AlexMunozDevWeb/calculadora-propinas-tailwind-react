@@ -1,5 +1,7 @@
 # Documentación Técnica — Calculadora de Propinas
 
+> **Aviso:** este documento describe la versión original de la app (estado en `useOrder` con `useState`, componente `Badge`, `calcDiscount`...). Desde las fases 3 y 5 el estado vive en `src/reducers/order-reducer.ts` con `useReducer` + Context, hay un pedido por mesa con persistencia e historial, y los valores de negocio están en `src/config.ts`. La estructura actual está en el [README](../README.md).
+
 ## 1. Arquitectura General
 
 La aplicación sigue un patrón de **componentes funcionales con hooks** en React. No utiliza librerías externas de state management ni routing — toda la lógica de estado vive en un custom hook (`useOrder`) que se consume desde el componente raíz.

@@ -1,7 +1,7 @@
-import type { Discount, MenuItem, OrderTotals, PlacedOrder, Table, TableOrder } from "../types"
-import { tables } from "../data/db"
-import { roundMoney } from "../helpers"
-import { DEFAULT_TABLE_ID, MAX_HISTORY, VAT_RATE } from "../config"
+import type { Discount, MenuItem, OrderTotals, PlacedOrder, Table, TableOrder } from '../types'
+import { tables } from '../data/db'
+import { roundMoney } from '../helpers'
+import { DEFAULT_TABLE_ID, MAX_HISTORY, VAT_RATE } from '../config'
 
 /** Cada mesa tiene su propio pedido; se guarda solo el de las mesas que tienen algo. */
 export type OrderState = {
@@ -60,7 +60,7 @@ export function orderReducer(state: OrderState, action: OrderAction): OrderState
       return updateCurrentTable(state, t => {
         const exists = t.order.some(i => i.id === action.item.id)
         const order = exists
-          ? t.order.map(i => i.id === action.item.id ? { ...i, quantity: i.quantity + 1 } : i)
+          ? t.order.map(i => (i.id === action.item.id ? { ...i, quantity: i.quantity + 1 } : i))
           : [...t.order, { ...action.item, quantity: 1 }]
         return { ...t, order }
       })
@@ -72,7 +72,7 @@ export function orderReducer(state: OrderState, action: OrderAction): OrderState
       return updateCurrentTable(state, t => ({
         ...t,
         order: t.order
-          .map(i => i.id === action.id ? { ...i, quantity: i.quantity + action.delta } : i)
+          .map(i => (i.id === action.id ? { ...i, quantity: i.quantity + action.delta } : i))
           .filter(i => i.quantity > 0),
       }))
 

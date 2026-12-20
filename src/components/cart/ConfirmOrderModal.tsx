@@ -1,8 +1,8 @@
-import Modal from "../ui/Modal"
-import Button from "../ui/Button"
-import Icon from "../ui/Icon"
-import OrderTicket from "./OrderTicket"
-import { useOrderContext } from "../../context/OrderContext"
+import Modal from '../ui/Modal'
+import Button from '../ui/Button'
+import Icon from '../ui/Icon'
+import OrderTicket from './OrderTicket'
+import { useOrderContext } from '../../context/OrderContext'
 
 type ConfirmOrderModalProps = {
   isOpen: boolean

@@ -1,8 +1,8 @@
-import { useId, useState } from "react"
-import type { Discount } from "../../types"
-import { parseDecimal, sanitizeDecimalInput } from "../../helpers"
-import Icon from "../ui/Icon"
-import { CURRENCY } from "../../config"
+import { useId, useState } from 'react'
+import type { Discount } from '../../types'
+import { parseDecimal, sanitizeDecimalInput } from '../../helpers'
+import Icon from '../ui/Icon'
+import { CURRENCY } from '../../config'
 
 type DiscountInputProps = {
   discount: Discount | null
@@ -16,7 +16,9 @@ const typeOptions: { type: Discount['type']; symbol: string; label: string }[] =
 
 export default function DiscountInput({ discount, onApply }: DiscountInputProps) {
   const [type, setType] = useState<Discount['type']>(discount?.type ?? 'percentage')
-  const [value, setValue] = useState(discount?.value ? String(discount.value * (discount.type === 'percentage' ? 100 : 1)) : '')
+  const [value, setValue] = useState(
+    discount?.value ? String(discount.value * (discount.type === 'percentage' ? 100 : 1)) : '',
+  )
   const inputId = useId()
 
   const apply = (discountType = type) => {
@@ -43,11 +45,18 @@ export default function DiscountInput({ discount, onApply }: DiscountInputProps)
 
   return (
     <div className="mb-stack-md">
-      <label htmlFor={inputId} className="block font-label-sm text-label-sm text-text-secondary mb-2 uppercase tracking-wider">
+      <label
+        htmlFor={inputId}
+        className="block font-label-sm text-label-sm text-text-secondary mb-2 uppercase tracking-wider"
+      >
         Descuento <span className="sr-only">({selected.label.toLowerCase()})</span>
       </label>
       <div className="flex gap-2">
-        <div className="flex rounded-lg border border-white/5 overflow-hidden" role="group" aria-label="Tipo de descuento">
+        <div
+          className="flex rounded-lg border border-white/5 overflow-hidden"
+          role="group"
+          aria-label="Tipo de descuento"
+        >
           {typeOptions.map(opt => (
             <button
               key={opt.type}
@@ -57,7 +66,9 @@ export default function DiscountInput({ discount, onApply }: DiscountInputProps)
               aria-label={`${opt.symbol} ${opt.label}`}
               title={opt.label}
               className={`px-2 py-1 font-label-sm text-label-sm transition-colors cursor-pointer ${
-                type === opt.type ? 'bg-primary-container text-on-primary-container' : 'text-text-secondary hover:bg-surface-hover/50'
+                type === opt.type
+                  ? 'bg-primary-container text-on-primary-container'
+                  : 'text-text-secondary hover:bg-surface-hover/50'
               }`}
             >
               {opt.symbol}

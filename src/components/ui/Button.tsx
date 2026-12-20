@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes } from "react"
+import type { ButtonHTMLAttributes } from 'react'
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger'
@@ -20,7 +20,15 @@ const sizes = {
 }
 
 /** Botón base. Acepta cualquier atributo de <button> (aria-label, aria-pressed, type...). */
-export default function Button({ children, variant = 'secondary', size = 'md', fullWidth, className = '', type = 'button', ...rest }: ButtonProps) {
+export default function Button({
+  children,
+  variant = 'secondary',
+  size = 'md',
+  fullWidth,
+  className = '',
+  type = 'button',
+  ...rest
+}: ButtonProps) {
   return (
     <button
       type={type}

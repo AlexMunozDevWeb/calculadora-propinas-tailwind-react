@@ -1,0 +1,5 @@
+# Finales de línea LF en el repo y en la copia de trabajo (coincide con Prettier)
+* text=auto eol=lf
+*.svg text eol=lf
+*.png binary
+*.ico binary

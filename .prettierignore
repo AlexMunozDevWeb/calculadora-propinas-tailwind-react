@@ -1,0 +1,7 @@
+dist
+coverage
+node_modules
+package-lock.json
+# Documentación: se edita a mano (tablas y saltos de línea propios)
+*.md
+docs

@@ -1,12 +1,22 @@
 import { describe, it, expect } from 'vitest'
 import {
-  calculateTotals, getItemCountsByTable, getTableOrder, initialOrderState, orderReducer, type OrderAction, type OrderState,
+  calculateTotals,
+  getItemCountsByTable,
+  getTableOrder,
+  initialOrderState,
+  orderReducer,
+  type OrderAction,
+  type OrderState,
 } from './order-reducer'
 import type { MenuItem } from '../types'
 import { MAX_HISTORY } from '../config'
 
 const pizza: MenuItem = { id: 1, name: 'Pizza', price: 30, categoryId: 1 }
-const place = (n = 1): OrderAction => ({ type: 'place-order', id: `p${n}`, placedAt: `2026-12-20T12:0${n % 10}:00.000Z` })
+const place = (n = 1): OrderAction => ({
+  type: 'place-order',
+  id: `p${n}`,
+  placedAt: `2026-12-20T12:0${n % 10}:00.000Z`,
+})
 const run = (state: OrderState, ...actions: OrderAction[]) => actions.reduce(orderReducer, state)
 
 describe('orderReducer', () => {
@@ -104,17 +114,32 @@ describe('orderReducer', () => {
 describe('calculateTotals', () => {
   it('devuelve todo a 0 con el pedido vacío, aunque haya descuento y propina', () => {
     expect(calculateTotals({ order: [], discount: { type: 'fixed', value: 10 }, tip: 0.2 })).toEqual({
-      totalItems: 0, subtotal: 0, discountAmount: 0, tipAmount: 0, total: 0, vatIncluded: 0,
+      totalItems: 0,
+      subtotal: 0,
+      discountAmount: 0,
+      tipAmount: 0,
+      total: 0,
+      vatIncluded: 0,
     })
   })
 
   it('suma artículos, aplica descuento y luego propina; el IVA incluido sale de la base sin propina', () => {
     const totals = calculateTotals({
-      order: [{ ...pizza, quantity: 2 }, { id: 2, name: 'Agua', price: 10, categoryId: 4, quantity: 4 }],
+      order: [
+        { ...pizza, quantity: 2 },
+        { id: 2, name: 'Agua', price: 10, categoryId: 4, quantity: 4 },
+      ],
       discount: { type: 'percentage', value: 0.25 },
       tip: 0.1,
     })
     // Base 75 € con IVA del 10 % incluido → 75 − 75 / 1,1 = 6,82 €
-    expect(totals).toEqual({ totalItems: 6, subtotal: 100, discountAmount: 25, tipAmount: 7.5, total: 82.5, vatIncluded: 6.82 })
+    expect(totals).toEqual({
+      totalItems: 6,
+      subtotal: 100,
+      discountAmount: 25,
+      tipAmount: 7.5,
+      total: 82.5,
+      vatIncluded: 6.82,
+    })
   })
 })

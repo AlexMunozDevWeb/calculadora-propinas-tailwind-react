@@ -1,4 +1,4 @@
-import Icon from "./Icon"
+import Icon from './Icon'
 
 type IconButtonProps = {
   icon: string
@@ -21,7 +21,14 @@ const iconSizes = {
   md: 'w-9 h-9',
 }
 
-export default function IconButton({ icon, label, onClick, variant = 'ghost', size = 'sm', disabled }: IconButtonProps) {
+export default function IconButton({
+  icon,
+  label,
+  onClick,
+  variant = 'ghost',
+  size = 'sm',
+  disabled,
+}: IconButtonProps) {
   return (
     <button
       type="button"

@@ -1,4 +1,4 @@
-import type { Category, MenuItem, Table } from "../types"
+import type { Category, MenuItem, Table } from '../types'
 
 export const categories: Category[] = [
   { id: 1, name: 'Pizzas', icon: 'local_pizza' },

@@ -1,9 +1,9 @@
-import Modal from "../ui/Modal"
-import Icon from "../ui/Icon"
-import OrderTicket from "./OrderTicket"
-import { useOrderContext } from "../../context/OrderContext"
-import { formatCurrency, formatDateTime } from "../../helpers"
-import { MAX_HISTORY } from "../../config"
+import Modal from '../ui/Modal'
+import Icon from '../ui/Icon'
+import OrderTicket from './OrderTicket'
+import { useOrderContext } from '../../context/OrderContext'
+import { formatCurrency, formatDateTime } from '../../helpers'
+import { MAX_HISTORY } from '../../config'
 
 type HistoryModalProps = {
   isOpen: boolean
@@ -28,7 +28,10 @@ export default function HistoryModal({ isOpen, onClose }: HistoryModalProps) {
               <li key={placed.id}>
                 <details className="group rounded-xl border border-white/5 bg-surface-container-low">
                   <summary className="flex items-center gap-3 px-3 py-2.5 cursor-pointer list-none [&::-webkit-details-marker]:hidden font-label-md text-label-md text-text-primary">
-                    <Icon name="expand_more" className="text-base text-text-secondary transition-transform group-open:rotate-180" />
+                    <Icon
+                      name="expand_more"
+                      className="text-base text-text-secondary transition-transform group-open:rotate-180"
+                    />
                     <span className="flex-1">
                       {placed.table.name}
                       <span className="block font-label-sm text-label-sm text-text-secondary">

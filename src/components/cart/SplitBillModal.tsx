@@ -1,8 +1,8 @@
-import { useState, useMemo } from "react"
-import Modal from "../ui/Modal"
-import Button from "../ui/Button"
-import Icon from "../ui/Icon"
-import { formatCurrency } from "../../helpers"
+import { useState, useMemo } from 'react'
+import Modal from '../ui/Modal'
+import Button from '../ui/Button'
+import Icon from '../ui/Icon'
+import { formatCurrency } from '../../helpers'
 
 type SplitBillModalProps = {
   isOpen: boolean
@@ -29,7 +29,12 @@ export default function SplitBillModal({ isOpen, onClose, total }: SplitBillModa
     <Modal isOpen={isOpen} onClose={onClose} title="Dividir Cuenta">
       <div className="space-y-4">
         <div>
-          <p id="split-people-label" className="font-label-sm text-label-sm text-text-secondary mb-2 uppercase tracking-wider">Entre cuántas personas</p>
+          <p
+            id="split-people-label"
+            className="font-label-sm text-label-sm text-text-secondary mb-2 uppercase tracking-wider"
+          >
+            Entre cuántas personas
+          </p>
           <div className="flex items-center gap-3 justify-center" role="group" aria-labelledby="split-people-label">
             <Button
               variant="secondary"
@@ -40,8 +45,12 @@ export default function SplitBillModal({ isOpen, onClose, total }: SplitBillModa
             >
               <Icon name="remove" className="text-base" />
             </Button>
-            <span className="font-headline-lg text-headline-lg text-primary min-w-[40px] text-center" aria-live="polite">
-              <span className="sr-only">Personas: </span>{people}
+            <span
+              className="font-headline-lg text-headline-lg text-primary min-w-[40px] text-center"
+              aria-live="polite"
+            >
+              <span className="sr-only">Personas: </span>
+              {people}
             </span>
             <Button
               variant="secondary"
