@@ -6,7 +6,7 @@ Aplicación web tipo TPV (punto de venta) para tomar pedidos por mesa y calcular
 
 Demo: https://calculadora-propinas-tailwind-react.netlify.app/
 
-<img width="1000" height="594" alt="Captura de LuxeDine POS" src="https://github.com/user-attachments/assets/a081115b-2c01-4545-89d1-f3524d79ea45" />
+<img width="1809" height="1214" alt="image" src="https://github.com/user-attachments/assets/96ad6c94-30c0-4f50-b3a2-feefee3b45c5" />
 
 ## Características
 
